@@ -1,0 +1,11 @@
+---
+import AboutPage from "../../../components/sections/AboutPage.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { ui } from "../../../i18n/ui";
+
+const t = ui.en;
+---
+
+<BaseLayout title={t.meta.aboutTitle} description={t.meta.aboutDesc} lang="en" activeRoute="about">
+  <AboutPage lang="en" />
+</BaseLayout>

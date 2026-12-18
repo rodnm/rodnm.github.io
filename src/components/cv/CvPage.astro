@@ -1,0 +1,199 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
+import profilePhoto from "../../assets/profile.png";
+import { site } from "../../data/site";
+import type { Locale } from "../../i18n/locales";
+import { projectPath } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+import { getProjects, projectSlug } from "../../lib/projects";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const profileEntry = await getEntry("profile", "main");
+const profile = profileEntry?.data;
+const experience = await getCollection("experience");
+const education = await getCollection("education");
+const skills = (await getCollection("skills")).sort((a, b) => a.data.order - b.data.order);
+const topProjects = (await getProjects(lang)).slice(0, 4);
+---
+
+<section class="mx-auto max-w-4xl px-4 pt-6 pb-16 sm:px-6 md:pt-10">
+  <div data-no-print class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <p class="font-mono text-xs tracking-widest text-accent uppercase">{t.cv.eyebrow}</p>
+      <h1 class="mt-1 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{site.name}</h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2.5">
+      <a
+        href={t.cv.pdfHref}
+        download
+        class="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform hover:scale-[1.02]"
+      >
+        <span>{t.cv.downloadPdf}</span>
+        <span aria-hidden="true">↓</span>
+      </a>
+      <button
+        type="button"
+        data-print-cv
+        class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-subtle"
+      >
+        {t.cv.printPage}
+      </button>
+    </div>
+  </div>
+
+  <div class="space-y-8 rounded-[28px] border border-border bg-surface p-6 sm:p-10 print:rounded-none print:border-0 print:bg-white print:p-0">
+    <header class="flex flex-col gap-6 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-4">
+        <Image
+          src={profilePhoto}
+          alt={site.shortName}
+          width={80}
+          height={80}
+          loading="eager"
+          class="size-20 rounded-2xl border border-border object-cover"
+        />
+        <div>
+          <p class="text-xl font-semibold text-ink">{site.name}</p>
+          <p class="font-mono text-xs text-accent">{profile?.kicker[lang]}</p>
+          <p class="mt-1 text-xs text-ink-muted">{site.city[lang]}</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1 font-mono text-xs text-ink-muted sm:text-right">
+        <a href={`mailto:${site.email}`} translate="no" class="text-ink hover:text-accent">
+          {site.email}
+        </a>
+        <a
+          href={site.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          translate="no"
+          class="hover:text-accent"
+        >
+          github.com/rodnm
+        </a>
+        <a
+          href={site.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          translate="no"
+          class="hover:text-accent"
+        >
+          linkedin.com/in/rodnm
+        </a>
+      </div>
+    </header>
+
+    <section aria-labelledby="cv-profile-heading">
+      <h2 id="cv-profile-heading" class="font-mono text-xs tracking-widest text-accent uppercase">
+        {t.cv.profileHeading}
+      </h2>
+      <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{profile?.cvProfile[lang]}</p>
+    </section>
+
+    <section aria-labelledby="cv-exp-heading" class="border-t border-border pt-6">
+      <h2 id="cv-exp-heading" class="font-mono text-xs tracking-widest text-accent uppercase">
+        {t.cv.experienceHeading}
+      </h2>
+      <ul class="mt-4 space-y-5">
+        {experience.map((item) => (
+          <li>
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-base font-semibold text-ink">
+                {item.data.role[lang]} — {item.data.org}
+              </h3>
+              <span class="font-mono text-xs text-ink-muted tabular-nums">
+                {item.data.start.replace("-", ".")} —{" "}
+                {item.data.end ? item.data.end.replace("-", ".") : t.about.presentLabel}
+              </span>
+            </div>
+            <ul class="mt-2 space-y-1.5 text-sm text-ink-muted">
+              {item.data.highlights.map((h) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true">•</span>
+                  <span>{h[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="cv-edu-heading" class="border-t border-border pt-6">
+      <h2 id="cv-edu-heading" class="font-mono text-xs tracking-widest text-accent uppercase">
+        {t.cv.educationHeading}
+      </h2>
+      <ul class="mt-4 space-y-3">
+        {education.map((edu) => (
+          <li class="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-ink">{edu.data.title[lang]}</h3>
+              <p class="text-xs text-ink-muted">{edu.data.org}</p>
+            </div>
+            <span class="font-mono text-xs text-ink-muted tabular-nums">
+              {edu.data.period[lang]}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="cv-proj-heading" class="border-t border-border pt-6">
+      <h2 id="cv-proj-heading" class="font-mono text-xs tracking-widest text-accent uppercase">
+        {t.cv.projectsHeading}
+      </h2>
+      <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+        {topProjects.map((proj) => (
+          <li class="rounded-2xl border border-border bg-canvas p-4">
+            <a
+              href={projectPath(lang, projectSlug(proj))}
+              class="text-sm font-semibold text-ink hover:text-accent"
+            >
+              {proj.data.title}
+            </a>
+            <p class="mt-1 font-mono text-xs text-accent tabular-nums">
+              {proj.data.result.value} · {proj.data.result.label}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="cv-skills-heading" class="border-t border-border pt-6">
+      <h2 id="cv-skills-heading" class="font-mono text-xs tracking-widest text-accent uppercase">
+        {t.cv.skillsHeading}
+      </h2>
+      <dl class="mt-4 space-y-2.5 text-sm">
+        {skills.map((group) => {
+          const items =
+            lang === "en" && group.data.items_en ? group.data.items_en : group.data.items;
+          return (
+            <div class="grid gap-1 sm:grid-cols-12">
+              <dt class="font-medium text-ink sm:col-span-4">{group.data.label[lang]}</dt>
+              <dd
+                class="text-ink-muted sm:col-span-8"
+                translate={group.id === "lang" ? undefined : "no"}
+              >
+                {items.join(" · ")}
+              </dd>
+            </div>
+          );
+        })}
+      </dl>
+    </section>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    document.querySelector("[data-print-cv]")?.addEventListener("click", () => window.print());
+  })();
+</script>

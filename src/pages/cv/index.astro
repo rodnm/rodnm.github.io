@@ -1,0 +1,17 @@
+---
+import CvPage from "../../components/cv/CvPage.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ui } from "../../i18n/ui";
+
+const t = ui.es;
+---
+
+<BaseLayout
+  title={t.meta.cvTitle}
+  description={t.meta.cvDesc}
+  lang="es"
+  activeRoute="cv"
+  showContact={false}
+>
+  <CvPage lang="es" />
+</BaseLayout>

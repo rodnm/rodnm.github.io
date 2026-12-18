@@ -28,8 +28,8 @@
 | T3 | S4, S5, S8, S9 | inline | done | `BaseLayout`, `TopBar`, adaptive `NavDock`, magnetic `ContactBand`, `Footer` |
 | T4 | S2, S4, S5, S6, S8 | inline | done | Hybrid `Hero`, `HomeIntro`, 2×2 `SelectedWork` in ES & EN (`/`, `/en/`) |
 | T5 | S2, S3, S5, S7 | inline | done | URL-filtered `/proyectos/` & `/en/projects/` + 6×2 case study routes + `404` + unit tests |
-| T6 | S2, S3, S5, S6, S7, S8 | inline | in_progress | About & Bento Stack + Top 6 Honors + Web/PDF CV ES/EN |
-| T7 | S1, S4, S5, S10 | inline | pending | Playwright + axe-core E2E, visual audit, Web Interface Guidelines |
+| T6 | S2, S3, S5, S6, S7, S8 | inline | done | `AboutPage` (Bento Stack + Top 6 Honors + `about-punta-olimpica`), `CvPage` ES/EN + `robots.txt` |
+| T7 | S1, S4, S5, S10 | inline | in_progress | Playwright + axe-core E2E, visual audit, Web Interface Guidelines |
 
 ## Log
 
