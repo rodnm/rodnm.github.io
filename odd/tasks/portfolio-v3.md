@@ -22,9 +22,9 @@
 
 | Task | Linked S# | Route | Status | Commit / Proof |
 |---|---|---|---|---|
-| T0 | S1, S4 | inline | in_progress | Git init, `docs/PLAN.md`, `odd/tasks/portfolio-v3.md` |
-| T1 | S1, S4, S5, S6, S8, S9 | inline | pending | Scaffold Astro + Tailwind v4 + HDD H1/H2/H3 proofs |
-| T2 | S2, S3, S5, S7, S10 | inline | pending | Curated data migration, i18n router, privacy gate |
+| T0 | S1, S4 | inline | done | `2d7856f` · Git init, `docs/PLAN.md`, `odd/tasks/portfolio-v3.md` |
+| T1 | S1, S4, S5, S6, S8, S9 | inline | done | Astro + Tailwind v4 + H2 pivot (`#B03A20`/`#E86F54`) + H1/H3 Playwright 4/4 + Vitest 8/8 |
+| T2 | S2, S3, S5, S7, S10 | inline | in_progress | Curated data migration, i18n router, privacy gate |
 | T3 | S4, S5, S8, S9 | inline | pending | Editorial shell (`BaseLayout`, `TopBar`, `NavDock`, `ContactBand`, `Footer`) |
 | T4 | S2, S4, S5, S6, S8 | inline | pending | Home page (`Hero`, `HomeIntro`, `SelectedWork`) in ES/EN |
 | T5 | S2, S3, S5, S7 | inline | pending | Projects index (`?cat=` URL sync) + 6 case study pages ES/EN |
@@ -35,3 +35,4 @@
 
 - **L1 (2026-12-17)**: User requested clean portfolio in `portfolio_v3` using Tailwind CSS, TypeScript, pnpm, learning from `portafolio_v2` overload & navigation issues, reusing v2 personal data, using ODD + HDD + Web Interface Guidelines, Desktop/Mobile, Light/Dark, ES/EN, and `photos/IMG-20240926-WA0041.jpg` / `WA0045.jpg`.
 - **L2 (2026-12-17)**: `/grill-me` locked: Astro + GitHub Pages (`rodnm.github.io`), 4 curated views, Editorial Cuantitativo (Papel & Tinta + Terracotta), Hybrid photo treatment, Top Bar + Adaptive Dock/Tab Bar, full E2E + axe-core + privacy + Web Interface Guidelines audit. Plan saved to `docs/PLAN.md`.
+- **L3 (2026-12-17)**: HDD H2 falsified initial light accent `#C84B31` (4.28:1 on `#F7F5F0` < 4.5:1); pivoted to `#B03A20` (light, >=5.16:1) and `#E86F54` (dark, >5.0:1). H1 & H3 validated via Playwright (4/4 desktop + mobile, zero FOUC, zero overflow, >=44px touch targets, CLS=0, axe color-contrast clean) and cropped `hero-portrait.webp` (19–52 kB). Pinned TypeScript 5.9.3 for `astro check` compatibility.

@@ -1,0 +1,63 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import { palette } from "../lib/tokens";
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: "es" | "en";
+}
+
+const { title, description = "Portafolio de Rodrigo Norabuena", lang = "es" } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={palette.light.canvas} />
+    <script is:inline define:vars={{ lightBg: palette.light.canvas, darkBg: palette.dark.canvas }}>
+      (() => {
+        const metaScheme = document.querySelector('meta[name="color-scheme"]');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        let stored = null;
+        try {
+          stored = localStorage.getItem("color-scheme");
+        } catch {
+          stored = null;
+        }
+        const scheme = stored === "light" || stored === "dark" ? stored : "light dark";
+        if (metaScheme) metaScheme.setAttribute("content", scheme);
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const effectiveDark = scheme === "dark" || (scheme === "light dark" && prefersDark);
+        if (metaTheme) metaTheme.setAttribute("content", effectiveDark ? darkBg : lightBg);
+      })();
+    </script>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-mono" preload />
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent selection:text-accent-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
+    >
+      {lang === "es" ? "Ir al contenido principal" : "Skip to main content"}
+    </a>
+    <slot name="header" />
+    <main id="main-content" class="pb-28 md:pb-32">
+      <slot />
+    </main>
+    <slot name="footer" />
+    <slot name="dock" />
+  </body>
+</html>
