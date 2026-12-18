@@ -105,7 +105,7 @@ export interface UiCopy {
 export const ui: Record<Locale, UiCopy> = {
   es: {
     meta: {
-      siteTitle: "Rodrigo Norabuena — Economista & Ciencia de Datos",
+      siteTitle: "Rodrigo Norabuena — Economista, Ciencia de Datos & Analytics",
       homeDesc:
         "Portafolio de Rodrigo Norabuena: economista PUCP especializado en econometría aplicada, ingeniería de datos, análisis geoespacial e IA.",
       projectsTitle: "Proyectos — Rodrigo Norabuena",
@@ -131,9 +131,9 @@ export const ui: Record<Locale, UiCopy> = {
     },
     hero: {
       name: "Rodrigo Norabuena",
-      roleTag: "Economista · Ciencia de Datos",
+      roleTag: "Economista · Ciencia de Datos & Analytics",
       positioning:
-        "Análisis cuantitativo, econometría aplicada y ciencia de datos desde Lima, Perú.",
+        "Economista enfocado en ciencia de datos y analytics: diseño soluciones de datos de inicio a fin.",
       portraitAlt: "Rodrigo Norabuena en el Túnel Punta Olímpica",
       marqueeTogglePause: "Pausar cinta de disciplinas",
       marqueeTogglePlay: "Reanudar cinta de disciplinas",
@@ -152,7 +152,7 @@ export const ui: Record<Locale, UiCopy> = {
     },
     homeIntro: {
       statement:
-        "Me interesa más plantear bien la pregunta y elegir el método adecuado que acumular modelos.",
+        "Me centro en formular las preguntas adecuadas y elegir el método que mejor responde a cada reto, más que en acumular modelos.",
       note: "Trabajo en investigación aplicada, evaluación de impacto, política pública, riesgo y analítica — cerrando el ciclo desde el dato crudo hasta una conclusión clara.",
       cta: "Más sobre mí",
     },
@@ -229,13 +229,13 @@ export const ui: Record<Locale, UiCopy> = {
       linksLabel: "Perfiles",
     },
     footer: {
-      tagline: "economía aplicada · ciencia de datos",
+      tagline: "economía · ciencia de datos · analytics",
       backToTop: "Volver arriba",
     },
   },
   en: {
     meta: {
-      siteTitle: "Rodrigo Norabuena — Economist & Data Science",
+      siteTitle: "Rodrigo Norabuena — Economist, Data Science & Analytics",
       homeDesc:
         "Portfolio of Rodrigo Norabuena: PUCP economist specialized in applied econometrics, data engineering, geospatial analytics and AI.",
       projectsTitle: "Projects — Rodrigo Norabuena",
@@ -261,8 +261,9 @@ export const ui: Record<Locale, UiCopy> = {
     },
     hero: {
       name: "Rodrigo Norabuena",
-      roleTag: "Economist · Data Science",
-      positioning: "Quantitative analysis, applied econometrics and data science from Lima, Peru.",
+      roleTag: "Economist · Data Science & Analytics",
+      positioning:
+        "Economist focused on data science and analytics, building end-to-end data solutions.",
       portraitAlt: "Rodrigo Norabuena at Punta Olímpica Tunnel",
       marqueeTogglePause: "Pause disciplines strip",
       marqueeTogglePlay: "Resume disciplines strip",
@@ -281,7 +282,7 @@ export const ui: Record<Locale, UiCopy> = {
     },
     homeIntro: {
       statement:
-        "I care more about framing the right question and choosing a sound method than piling up models.",
+        "I focus on asking the right questions and choosing the method that best answers each challenge, rather than piling up models.",
       note: "I work across applied research, impact evaluation, public policy, risk and analytics — closing the loop from raw data to a clear conclusion.",
       cta: "More about me",
     },
@@ -358,7 +359,7 @@ export const ui: Record<Locale, UiCopy> = {
       linksLabel: "Links",
     },
     footer: {
-      tagline: "applied economics · data science",
+      tagline: "economics · data science · analytics",
       backToTop: "Back to top",
     },
   },
