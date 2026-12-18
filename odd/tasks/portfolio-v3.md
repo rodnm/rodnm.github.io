@@ -24,8 +24,8 @@
 |---|---|---|---|---|
 | T0 | S1, S4 | inline | done | `2d7856f` · Git init, `docs/PLAN.md`, `odd/tasks/portfolio-v3.md` |
 | T1 | S1, S4, S5, S6, S8, S9 | inline | done | Astro + Tailwind v4 + H2 pivot (`#B03A20`/`#E86F54`) + H1/H3 Playwright 4/4 + Vitest 8/8 |
-| T2 | S2, S3, S5, S7, S10 | inline | in_progress | Curated data migration, i18n router, privacy gate |
-| T3 | S4, S5, S8, S9 | inline | pending | Editorial shell (`BaseLayout`, `TopBar`, `NavDock`, `ContactBand`, `Footer`) |
+| T2 | S2, S3, S5, S7, S10 | inline | done | Migrated ES/EN data, 6 projects + 11 archive, top 6 honors, i18n, Vitest 13/13, privacy clean |
+| T3 | S4, S5, S8, S9 | inline | in_progress | Editorial shell (`BaseLayout`, `TopBar`, `NavDock`, `ContactBand`, `Footer`) |
 | T4 | S2, S4, S5, S6, S8 | inline | pending | Home page (`Hero`, `HomeIntro`, `SelectedWork`) in ES/EN |
 | T5 | S2, S3, S5, S7 | inline | pending | Projects index (`?cat=` URL sync) + 6 case study pages ES/EN |
 | T6 | S2, S3, S5, S6, S7, S8 | inline | pending | About & Bento Stack + Top 6 Honors + Web/PDF CV ES/EN |
