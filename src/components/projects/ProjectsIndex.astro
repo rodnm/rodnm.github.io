@@ -1,0 +1,271 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import type { Locale } from "../../i18n/locales";
+import { projectPath } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+import { getProjects, projectSlug } from "../../lib/projects";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const featured = await getProjects(lang);
+const archive = (await getCollection("archive")).sort((a, b) => b.data.year - a.data.year);
+const totalCount = featured.length + archive.length;
+
+const categoryKeys = Object.keys(t.projects.categories);
+---
+
+<section class="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pt-12">
+  <header class="max-w-3xl space-y-4">
+    <p class="font-mono text-xs tracking-widest text-accent uppercase">{t.projects.eyebrow}</p>
+    <h1
+      class="leading-[1.02] font-semibold tracking-[-0.03em] text-ink"
+      style="font-size: clamp(2.2rem, 5vw, 4rem);"
+    >
+      {t.projects.title}
+    </h1>
+    <p class="text-base text-ink-muted sm:text-lg">{t.projects.lead}</p>
+  </header>
+
+  <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
+    <div
+      role="group"
+      aria-label={lang === "es" ? "Filtrar proyectos por categoría" : "Filter projects by category"}
+      class="flex flex-wrap items-center gap-2"
+    >
+      <button
+        type="button"
+        data-filter-btn
+        data-cat="all"
+        aria-pressed="true"
+        class="inline-flex min-h-11 items-center rounded-full bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors"
+      >
+        {t.projects.allFilter}
+      </button>
+      {categoryKeys.map((cat) => (
+        <button
+          type="button"
+          data-filter-btn
+          data-cat={cat}
+          aria-pressed="false"
+          class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
+        >
+          {t.projects.categories[cat]}
+        </button>
+      ))}
+    </div>
+
+    <p
+      data-filter-count
+      aria-live="polite"
+      data-singular={lang === "es" ? "proyecto" : "project"}
+      data-plural={lang === "es" ? "proyectos" : "projects"}
+      class="font-mono text-xs text-ink-muted tabular-nums"
+    >
+      {t.projects.countLabel(totalCount)}
+    </p>
+  </div>
+
+  <div data-empty-state class="hidden py-16 text-center">
+    <p class="text-base text-ink-muted">{t.projects.emptyState}</p>
+    <button
+      type="button"
+      data-filter-reset
+      class="mt-4 inline-flex min-h-11 items-center rounded-full bg-accent px-5 py-2 text-sm font-medium text-accent-ink transition-transform hover:scale-[1.02]"
+    >
+      {t.projects.resetFilter}
+    </button>
+  </div>
+
+  <section data-featured-section aria-labelledby="featured-projects-heading" class="mt-12">
+    <h2
+      id="featured-projects-heading"
+      class="font-mono text-xs tracking-widest text-ink-muted uppercase"
+    >
+      {t.projects.featuredHeading}
+    </h2>
+
+    <div class="mt-6 grid gap-8 md:grid-cols-2 md:gap-10">
+      {featured.map((project) => {
+        const slug = projectSlug(project);
+        const cats = project.data.categories.join(",");
+        return (
+          <article class="group" data-filter-item data-categories={cats}>
+            <a href={projectPath(lang, slug)} class="block rounded-[26px]">
+              <div class="overflow-hidden rounded-[24px] border border-border bg-surface">
+                <Image
+                  src={project.data.cover}
+                  alt={project.data.coverAlt}
+                  widths={[520, 860]}
+                  sizes="(max-width: 768px) 92vw, 540px"
+                  loading="lazy"
+                  class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div class="mt-4 space-y-2 px-1">
+                <div class="flex items-baseline justify-between gap-4">
+                  <div class="flex min-w-0 items-center gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      class="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-border text-xs text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
+                    >
+                      →
+                    </span>
+                    <h3 class="truncate text-lg font-medium text-ink transition-colors group-hover:text-accent sm:text-xl">
+                      {project.data.title}
+                    </h3>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs font-medium text-ink-muted tabular-nums">
+                    {project.data.result.value}
+                  </span>
+                </div>
+
+                <p class="line-clamp-2 text-sm text-ink-muted">{project.data.question}</p>
+
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  {project.data.categories.map((cat) => (
+                    <span class="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
+                      {t.projects.categories[cat] ?? cat}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section
+    data-archive-section
+    aria-labelledby="archive-projects-heading"
+    class="mt-16 border-t border-border pt-12"
+  >
+    <h2
+      id="archive-projects-heading"
+      class="font-mono text-xs tracking-widest text-ink-muted uppercase"
+    >
+      {t.projects.archiveHeading}
+    </h2>
+
+    <ul class="mt-6 divide-y divide-border">
+      {archive.map((item) => {
+        const cats = item.data.categories.join(",");
+        return (
+          <li
+            data-filter-item
+            data-categories={cats}
+            class="grid gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6"
+          >
+            <div class="flex items-center gap-3 md:col-span-2">
+              <span class="font-mono text-xs text-ink-muted tabular-nums">{item.data.year}</span>
+              {item.data.metric && (
+                <span class="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink tabular-nums">
+                  {item.data.metric}
+                </span>
+              )}
+            </div>
+
+            <div class="space-y-1 md:col-span-6">
+              <h3 class="text-base font-medium text-ink">{item.data.title[lang]}</h3>
+              <p class="text-sm text-ink-muted">{item.data.summary[lang]}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 md:col-span-4 md:justify-end">
+              <div class="flex flex-wrap gap-1.5" translate="no">
+                {item.data.stack.slice(0, 3).map((tech) => (
+                  <span class="rounded-md border border-border px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+              <div class="flex items-center gap-3">
+                {item.data.links.map((link) => (
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex min-h-11 items-center font-mono text-xs font-medium text-accent transition-opacity hover:opacity-80"
+                  >
+                    {t.projects.linkLabels[link.kind] ?? link.kind} ↗
+                  </a>
+                ))}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+</section>
+
+<script is:inline>
+  (() => {
+    const buttons = [...document.querySelectorAll("[data-filter-btn]")];
+    const items = [...document.querySelectorAll("[data-filter-item]")];
+    const countEl = document.querySelector("[data-filter-count]");
+    const emptyEl = document.querySelector("[data-empty-state]");
+    const resetBtn = document.querySelector("[data-filter-reset]");
+    const featuredSection = document.querySelector("[data-featured-section]");
+    const archiveSection = document.querySelector("[data-archive-section]");
+    if (!buttons.length || !items.length) return;
+
+    const applyFilter = (cat, pushUrl) => {
+      const activeCat = cat || "all";
+      let visibleTotal = 0;
+
+      buttons.forEach((btn) => {
+        const isCurrent = btn.dataset.cat === activeCat;
+        btn.setAttribute("aria-pressed", String(isCurrent));
+        btn.classList.toggle("bg-accent", isCurrent);
+        btn.classList.toggle("text-accent-ink", isCurrent);
+        btn.classList.toggle("border", !isCurrent);
+        btn.classList.toggle("border-border", !isCurrent);
+        btn.classList.toggle("bg-surface", !isCurrent);
+        btn.classList.toggle("text-ink", !isCurrent);
+      });
+
+      items.forEach((el) => {
+        const cats = (el.dataset.categories || "").split(",");
+        const show = activeCat === "all" || cats.includes(activeCat);
+        el.classList.toggle("hidden", !show);
+        if (show) visibleTotal++;
+      });
+
+      const hasFeatured = featuredSection?.querySelector("[data-filter-item]:not(.hidden)");
+      const hasArchive = archiveSection?.querySelector("[data-filter-item]:not(.hidden)");
+      featuredSection?.classList.toggle("hidden", !hasFeatured);
+      archiveSection?.classList.toggle("hidden", !hasArchive);
+      emptyEl?.classList.toggle("hidden", visibleTotal > 0);
+
+      if (countEl) {
+        const singular = countEl.dataset.singular ?? "project";
+        const plural = countEl.dataset.plural ?? "projects";
+        countEl.textContent = `${visibleTotal} ${visibleTotal === 1 ? singular : plural}`;
+      }
+
+      if (pushUrl) {
+        const url = new URL(window.location.href);
+        if (activeCat === "all") url.searchParams.delete("cat");
+        else url.searchParams.set("cat", activeCat);
+        history.replaceState(null, "", url.toString());
+      }
+    };
+
+    const readFromUrl = () => new URLSearchParams(window.location.search).get("cat") || "all";
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.cat || "all", true));
+    });
+
+    resetBtn?.addEventListener("click", () => applyFilter("all", true));
+    window.addEventListener("popstate", () => applyFilter(readFromUrl(), false));
+    applyFilter(readFromUrl(), false);
+  })();
+</script>

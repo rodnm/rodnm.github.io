@@ -1,0 +1,16 @@
+---
+import ProjectsIndex from "../../components/projects/ProjectsIndex.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { ui } from "../../i18n/ui";
+
+const t = ui.es;
+---
+
+<BaseLayout
+  title={t.meta.projectsTitle}
+  description={t.meta.projectsDesc}
+  lang="es"
+  activeRoute="projects"
+>
+  <ProjectsIndex lang="es" />
+</BaseLayout>
