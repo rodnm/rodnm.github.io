@@ -34,7 +34,7 @@ const featured = (await getProjects(lang)).slice(0, 4);
     {featured.map((project) => {
       const slug = projectSlug(project);
       return (
-        <article class="group">
+        <article class="group min-w-0">
           <a href={projectPath(lang, slug)} class="block rounded-[28px] transition-opacity">
             <div class="overflow-hidden rounded-[26px] border border-border bg-surface">
               <Image

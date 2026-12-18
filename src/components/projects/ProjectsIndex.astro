@@ -94,7 +94,7 @@ const categoryKeys = Object.keys(t.projects.categories);
         const slug = projectSlug(project);
         const cats = project.data.categories.join(",");
         return (
-          <article class="group" data-filter-item data-categories={cats}>
+          <article class="group min-w-0" data-filter-item data-categories={cats}>
             <a href={projectPath(lang, slug)} class="block rounded-[26px]">
               <div class="overflow-hidden rounded-[24px] border border-border bg-surface">
                 <Image

@@ -1,0 +1,148 @@
+import { mkdirSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const verifyDir =
+  "C:\\Users\\DOKU\\.gemini\\antigravity\\brain\\20c06c3a-5ff5-4283-80aa-ecbad6e76683\\scratch\\verify";
+
+const allRoutes = [
+  "/",
+  "/proyectos/",
+  "/proyectos/huella-minera/",
+  "/sobre-mi/",
+  "/cv/",
+  "/en/",
+  "/en/projects/",
+  "/en/projects/huella-minera/",
+  "/en/about/",
+  "/en/cv/",
+];
+
+test.describe("Full Portfolio E2E, Accessibility & Visual Verification", () => {
+  test("all 10 ES/EN routes render without console errors, overflow, or broken images", async ({
+    page,
+  }, testInfo) => {
+    const errors: string[] = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    page.on("console", (msg) => {
+      if (msg.type() === "error") errors.push(msg.text());
+    });
+
+    const viewports =
+      testInfo.project.name === "mobile"
+        ? [
+            { width: 360, height: 800 },
+            { width: 390, height: 844 },
+          ]
+        : [{ width: 1440, height: 900 }];
+
+    for (const vp of viewports) {
+      await page.setViewportSize(vp);
+      for (const route of allRoutes) {
+        const res = await page.goto(route);
+        expect(res?.status(), `${route} HTTP status`).toBe(200);
+
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        );
+        expect(overflow, `Horizontal overflow on ${route} @ ${vp.width}px`).toBe(false);
+
+        const imagesState = await page.evaluate(() => {
+          const imgs = [...document.querySelectorAll("img")];
+          return imgs.map((img) => ({
+            alt: img.alt,
+            complete: img.complete,
+            naturalWidth: img.naturalWidth,
+            hasDims: img.hasAttribute("width") && img.hasAttribute("height"),
+          }));
+        });
+        for (const img of imagesState) {
+          expect(img.hasDims, `Image missing width/height on ${route}`).toBe(true);
+          if (img.complete) {
+            expect(img.naturalWidth, `Broken image on ${route}: ${img.alt}`).toBeGreaterThan(0);
+          }
+        }
+      }
+    }
+
+    expect(errors).toEqual([]);
+  });
+
+  test("ES <-> EN switcher preserves equivalent page route", async ({ page }) => {
+    await page.goto("/sobre-mi/");
+    await page.getByRole("link", { name: /EN\s+—/i }).click();
+    await expect(page).toHaveURL(/\/en\/about\/$/);
+
+    await page.goto("/en/projects/huella-minera/");
+    await page.getByRole("link", { name: /ES\s+—/i }).click();
+    await expect(page).toHaveURL(/\/proyectos\/huella-minera\/$/);
+  });
+
+  test("/proyectos/ ?cat= filter updates URL, survives reload, and updates live count", async ({
+    page,
+  }) => {
+    await page.goto("/proyectos/");
+    await expect(page.locator("[data-filter-count]")).toContainText("17 proyectos");
+
+    await page.locator('[data-filter-btn][data-cat="geoespacial"]').click();
+    await expect(page).toHaveURL(/\?cat=geoespacial/);
+    await expect(page.locator("[data-filter-count]")).toContainText("3 proyectos");
+
+    await page.reload();
+    await expect(page.locator("[data-filter-count]")).toContainText("3 proyectos");
+  });
+
+  test("prefers-reduced-motion disables hero marquee animation", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const animName = await page
+      .locator("[data-marquee-track]")
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(animName).toBe("none");
+  });
+
+  test("axe-core zero serious/critical violations in Light & Dark modes across key views", async ({
+    page,
+  }) => {
+    const keyRoutes = ["/", "/proyectos/", "/proyectos/huella-minera/", "/sobre-mi/", "/cv/"];
+
+    for (const scheme of ["light", "dark"] as const) {
+      await page.emulateMedia({ colorScheme: scheme });
+      for (const route of keyRoutes) {
+        await page.goto(route);
+        const results = await new AxeBuilder({ page }).analyze();
+        const serious = results.violations.filter(
+          (v) => v.impact === "serious" || v.impact === "critical",
+        );
+        expect(serious, `Axe ${scheme} violations on ${route}`).toEqual([]);
+      }
+    }
+  });
+
+  test("captures verification screenshots for visual inspection", async ({ page }, testInfo) => {
+    mkdirSync(verifyDir, { recursive: true });
+
+    if (testInfo.project.name === "desktop") {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.emulateMedia({ colorScheme: "light" });
+      await page.goto("/");
+      await page.screenshot({ path: `${verifyDir}\\desktop-home-light.png`, fullPage: false });
+
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto("/");
+      await page.screenshot({ path: `${verifyDir}\\desktop-home-dark.png`, fullPage: false });
+
+      await page.goto("/sobre-mi/");
+      await page.screenshot({ path: `${verifyDir}\\desktop-about-dark.png`, fullPage: true });
+    } else {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.emulateMedia({ colorScheme: "light" });
+      await page.goto("/");
+      await page.screenshot({ path: `${verifyDir}\\mobile-home-light.png`, fullPage: false });
+
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto("/proyectos/");
+      await page.screenshot({ path: `${verifyDir}\\mobile-projects-dark.png`, fullPage: false });
+    }
+  });
+});
