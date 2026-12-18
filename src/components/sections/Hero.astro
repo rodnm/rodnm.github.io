@@ -1,0 +1,172 @@
+---
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import heroPortrait from "../../assets/hero-portrait.webp";
+import type { Locale } from "../../i18n/locales";
+import { routePath } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const profileEntry = await getEntry("profile", "main");
+const profile = profileEntry?.data;
+---
+
+<section class="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6 md:pt-8 md:pb-14">
+  <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-border pb-4">
+    <p class="font-mono text-xs tracking-widest text-accent uppercase">{t.hero.roleTag}</p>
+    <p class="max-w-sm text-xs leading-relaxed text-ink-muted sm:text-right">
+      {profile?.bio[lang]}
+    </p>
+  </div>
+
+  <div class="mt-8 grid items-center gap-8 md:mt-10 md:grid-cols-12 md:gap-10">
+    <div class="space-y-6 md:col-span-7">
+      <h1
+        class="leading-[0.98] font-semibold tracking-[-0.03em] text-ink"
+        style="font-size: clamp(2.45rem, 5.2vw, 4.4rem);"
+      >
+        {lang === "es" ? (
+          <>
+            Un <span class="text-accent">economista</span> que convierte datos en{" "}
+            <em class="font-serif font-normal text-accent italic">decisiones.</em>
+          </>
+        ) : (
+          <>
+            An <span class="text-accent">economist</span> turning raw data into{" "}
+            <em class="font-serif font-normal text-accent italic">decisions.</em>
+          </>
+        )}
+      </h1>
+
+      <dl class="grid grid-cols-3 gap-4 border-y border-border py-4 sm:gap-6">
+        {t.hero.stats.map((stat) => (
+          <div class="min-w-0">
+            <dt class="font-mono text-base font-semibold text-ink tabular-nums sm:text-xl">
+              {stat.value}
+            </dt>
+            <dd class="mt-0.5 text-xs text-ink-muted">{stat.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={routePath(lang, "projects")}
+          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-accent-ink transition-transform duration-200 hover:scale-[1.02]"
+        >
+          <span>{lang === "es" ? "Ver casos de estudio" : "Explore case studies"}</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={routePath(lang, "cv")}
+          class="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface"
+        >
+          <span>{t.nav.cv}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="md:col-span-5">
+      <figure class="group relative overflow-hidden rounded-[28px] border border-border bg-surface">
+        <Image
+          src={heroPortrait}
+          alt={t.hero.portraitAlt}
+          widths={[480, 820]}
+          sizes="(max-width: 768px) 92vw, 440px"
+          fetchpriority="high"
+          loading="eager"
+          class="aspect-square w-full object-cover object-top grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.02] group-hover:grayscale-0"
+        />
+        <figcaption
+          translate="no"
+          class="pointer-events-none absolute bottom-3 left-3 rounded-full bg-dock-bg/85 px-3 py-1 font-mono text-[11px] text-dock-ink backdrop-blur-sm"
+        >
+          12°03′S · 4,736 m
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="mt-10 flex items-center gap-3 border-y border-border py-2.5">
+    <button
+      type="button"
+      data-marquee-toggle
+      data-pause-label={t.hero.marqueeTogglePause}
+      data-play-label={t.hero.marqueeTogglePlay}
+      aria-label={t.hero.marqueeTogglePause}
+      aria-pressed="false"
+      class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-border text-ink transition-colors hover:bg-surface"
+    >
+      <span data-icon-pause class="inline-flex items-center justify-center" aria-hidden="true">
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+          <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+        </svg>
+      </span>
+      <span data-icon-play class="hidden items-center justify-center" aria-hidden="true">
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M8 5v14l11-7-11-7Z"></path>
+        </svg>
+      </span>
+    </button>
+
+    <div class="min-w-0 flex-1 overflow-hidden">
+      <div class="marquee-track items-center gap-6" data-marquee-track data-paused="false">
+        <ul class="flex shrink-0 items-center gap-6 font-mono text-xs tracking-wider text-ink-muted uppercase">
+          {t.hero.disciplines.map((d) => (
+            <li class="flex items-center gap-6 whitespace-nowrap">
+              <span>{d}</span>
+              <span aria-hidden="true" class="text-accent">
+                •
+              </span>
+            </li>
+          ))}
+        </ul>
+        <ul
+          data-marquee-duplicate
+          aria-hidden="true"
+          class="flex shrink-0 items-center gap-6 pl-6 font-mono text-xs tracking-wider text-ink-muted uppercase"
+        >
+          {t.hero.disciplines.map((d) => (
+            <li class="flex items-center gap-6 whitespace-nowrap">
+              <span>{d}</span>
+              <span class="text-accent">•</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector("[data-marquee-toggle]");
+    const track = document.querySelector("[data-marquee-track]");
+    if (!btn || !track) return;
+    const iconPause = btn.querySelector("[data-icon-pause]");
+    const iconPlay = btn.querySelector("[data-icon-play]");
+
+    btn.addEventListener("click", () => {
+      const paused = track.getAttribute("data-paused") === "true";
+      const next = !paused;
+      track.setAttribute("data-paused", String(next));
+      btn.setAttribute("aria-pressed", String(next));
+      btn.setAttribute(
+        "aria-label",
+        next ? (btn.dataset.playLabel ?? "Play") : (btn.dataset.pauseLabel ?? "Pause"),
+      );
+      if (iconPause && iconPlay) {
+        iconPause.classList.toggle("hidden", next);
+        iconPause.classList.toggle("inline-flex", !next);
+        iconPlay.classList.toggle("hidden", !next);
+        iconPlay.classList.toggle("inline-flex", next);
+      }
+    });
+  })();
+</script>

@@ -26,8 +26,8 @@
 | T1 | S1, S4, S5, S6, S8, S9 | inline | done | Astro + Tailwind v4 + H2 pivot (`#B03A20`/`#E86F54`) + H1/H3 Playwright 4/4 + Vitest 8/8 |
 | T2 | S2, S3, S5, S7, S10 | inline | done | Migrated ES/EN data, 6 projects + 11 archive, top 6 honors, i18n, Vitest 13/13, privacy clean |
 | T3 | S4, S5, S8, S9 | inline | done | `BaseLayout`, `TopBar`, adaptive `NavDock`, magnetic `ContactBand`, `Footer` |
-| T4 | S2, S4, S5, S6, S8 | inline | in_progress | Home page (`Hero`, `HomeIntro`, `SelectedWork`) in ES/EN |
-| T5 | S2, S3, S5, S7 | inline | pending | Projects index (`?cat=` URL sync) + 6 case study pages ES/EN |
+| T4 | S2, S4, S5, S6, S8 | inline | done | Hybrid `Hero`, `HomeIntro`, 2×2 `SelectedWork` in ES & EN (`/`, `/en/`) |
+| T5 | S2, S3, S5, S7 | inline | in_progress | Projects index (`?cat=` URL sync) + 6 case study pages ES/EN |
 | T6 | S2, S3, S5, S6, S7, S8 | inline | pending | About & Bento Stack + Top 6 Honors + Web/PDF CV ES/EN |
 | T7 | S1, S4, S5, S10 | inline | pending | Playwright + axe-core E2E, visual audit, Web Interface Guidelines |
 
