@@ -2,68 +2,26 @@
 import { Image } from "astro:assets";
 import heroPortrait from "../assets/hero-portrait.webp";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { palette } from "../lib/tokens";
+import { ui } from "../i18n/ui";
+
+const t = ui.es;
 ---
 
-<BaseLayout title="Rodrigo Norabuena — Economista & Data Science" lang="es">
-  <header
-    slot="header"
-    class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6"
-  >
-    <a
-      href="/"
-      translate="no"
-      class="inline-flex min-h-11 min-w-11 items-center font-mono text-sm font-medium tracking-tight text-ink"
-    >
-      @rodnm
-    </a>
-    <div class="flex items-center gap-2">
-      <a
-        href="/en/"
-        lang="en"
-        hreflang="en"
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3 font-mono text-xs font-medium text-ink transition-colors hover:bg-surface"
-      >
-        EN
-      </a>
-      <button
-        type="button"
-        data-theme-toggle
-        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3 text-xs font-medium text-ink transition-colors hover:bg-surface"
-        aria-label="Cambiar tema de color"
-      >
-        <span class="theme-show-dark items-center gap-1.5">
-          <span aria-hidden="true">☾</span>
-          <span>Oscuro</span>
-        </span>
-        <span class="theme-show-light items-center gap-1.5">
-          <span aria-hidden="true">☀</span>
-          <span>Claro</span>
-        </span>
-      </button>
-    </div>
-  </header>
-
+<BaseLayout title={t.meta.siteTitle} description={t.meta.homeDesc} lang="es" activeRoute="home">
   <section class="mx-auto max-w-6xl px-4 pt-6 pb-12 sm:px-6 md:pt-12">
     <div class="grid items-center gap-8 md:grid-cols-12">
       <div class="space-y-4 md:col-span-7">
-        <p class="font-mono text-xs tracking-widest text-accent uppercase">
-          Economista · Ciencia de Datos
-        </p>
+        <p class="font-mono text-xs tracking-widest text-accent uppercase">{t.hero.roleTag}</p>
         <h1 class="text-4xl leading-[1.03] font-semibold tracking-tight text-ink sm:text-6xl">
           Un economista que convierte datos en
           <em class="font-serif font-normal text-accent italic">decisiones.</em>
         </h1>
-        <p class="max-w-xl text-base text-ink-muted sm:text-lg">
-          Economista de la PUCP con formación en ciencia de datos. Planteo bien la pregunta, elijo
-          el método y llevo el análisis a productos que otros usan a diario.
-        </p>
       </div>
       <div class="md:col-span-5">
         <div class="overflow-hidden rounded-3xl border border-border bg-surface">
           <Image
             src={heroPortrait}
-            alt="Rodrigo Norabuena en el Túnel Punta Olímpica"
+            alt={t.hero.portraitAlt}
             widths={[480, 820]}
             sizes="(max-width: 768px) 92vw, 440px"
             fetchpriority="high"
@@ -74,77 +32,4 @@ import { palette } from "../lib/tokens";
       </div>
     </div>
   </section>
-
-  <nav
-    slot="dock"
-    aria-label="Navegación principal"
-    class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-canvas/95 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md md:inset-x-auto md:bottom-5 md:left-1/2 md:-translate-x-1/2 md:rounded-2xl md:border md:border-dock-surface md:bg-dock-bg/95 md:px-2.5 md:py-2 md:shadow-xl"
-  >
-    <ul class="mx-auto grid max-w-md grid-cols-4 gap-1 md:flex md:max-w-none md:items-center md:gap-1.5">
-      <li>
-        <a
-          href="/"
-          aria-current="page"
-          class="flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl bg-accent px-3 py-1.5 text-xs font-medium text-accent-ink md:flex-row md:gap-1.5"
-        >
-          Inicio
-        </a>
-      </li>
-      <li>
-        <a
-          href="/proyectos/"
-          class="flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface md:flex-row md:text-dock-ink md:hover:bg-dock-surface"
-        >
-          Proyectos
-        </a>
-      </li>
-      <li>
-        <a
-          href="/sobre-mi/"
-          class="flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface md:flex-row md:text-dock-ink md:hover:bg-dock-surface"
-        >
-          Sobre mí
-        </a>
-      </li>
-      <li>
-        <a
-          href="/cv/"
-          class="flex min-h-11 min-w-11 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-surface md:flex-row md:text-dock-ink md:hover:bg-dock-surface"
-        >
-          CV
-        </a>
-      </li>
-    </ul>
-  </nav>
-
-  <script is:inline define:vars={{ lightBg: palette.light.canvas, darkBg: palette.dark.canvas }}>
-    (() => {
-      const btn = document.querySelector("[data-theme-toggle]");
-      if (!btn) return;
-      const metaScheme = document.querySelector('meta[name="color-scheme"]');
-      const metaTheme = document.querySelector('meta[name="theme-color"]');
-
-      const applyMeta = (scheme) => {
-        if (metaScheme) metaScheme.setAttribute("content", scheme);
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const effectiveDark = scheme === "dark" || (scheme === "light dark" && prefersDark);
-        if (metaTheme) metaTheme.setAttribute("content", effectiveDark ? darkBg : lightBg);
-      };
-
-      btn.addEventListener("click", () => {
-        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const current = metaScheme?.getAttribute("content") ?? "light dark";
-        const currentlyDark = current === "dark" || (current === "light dark" && prefersDark);
-        const target = currentlyDark ? "light" : "dark";
-        const systemMatchesTarget = (target === "dark") === prefersDark;
-        try {
-          if (systemMatchesTarget) localStorage.removeItem("color-scheme");
-          else localStorage.setItem("color-scheme", target);
-        } catch {
-          // storage disabled
-        }
-        applyMeta(systemMatchesTarget ? "light dark" : target);
-      });
-    })();
-  </script>
 </BaseLayout>

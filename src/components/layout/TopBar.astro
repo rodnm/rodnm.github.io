@@ -1,0 +1,79 @@
+---
+import { type Locale, otherLocale } from "../../i18n/locales";
+import { routePath, switchLocalePath } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const altLang = otherLocale(lang);
+const altHref = switchLocalePath(Astro.url.pathname, altLang);
+---
+
+<header
+  data-no-print
+  class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 md:py-6"
+>
+  <div class="flex items-center gap-4">
+    <a
+      href={routePath(lang, "home")}
+      translate="no"
+      class="inline-flex min-h-11 min-w-11 items-center font-mono text-sm font-medium tracking-tight text-ink transition-colors hover:text-accent"
+    >
+      @rodnm
+    </a>
+    <span class="hidden font-mono text-xs text-ink-muted sm:inline" translate="no">
+      Lima · PE
+    </span>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <a
+      href={altHref}
+      lang={altLang}
+      hreflang={altLang}
+      aria-label={t.nav.langLabel}
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3.5 font-mono text-xs font-medium text-ink uppercase transition-colors hover:bg-surface"
+    >
+      {altLang.toUpperCase()}
+    </a>
+
+    <button
+      type="button"
+      data-theme-toggle
+      aria-label={t.nav.themeLabel}
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border px-3.5 text-xs font-medium text-ink transition-colors hover:bg-surface"
+    >
+      <span class="theme-show-dark items-center gap-1.5">
+        <svg
+          class="size-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+        </svg>
+        <span>{t.nav.toDark}</span>
+      </span>
+      <span class="theme-show-light items-center gap-1.5">
+        <svg
+          class="size-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"></path>
+        </svg>
+        <span>{t.nav.toLight}</span>
+      </span>
+    </button>
+  </div>
+</header>
