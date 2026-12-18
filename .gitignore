@@ -1,0 +1,19 @@
+# Dependencies & build
+node_modules/
+dist/
+.astro/
+.pnpm-store/
+
+# Design reference & raw photos (kept locally outside git)
+template/
+photos/
+
+# Test & debug artifacts
+playwright-report/
+test-results/
+.vitest-cache/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

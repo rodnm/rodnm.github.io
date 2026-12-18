@@ -1,0 +1,37 @@
+# ODD Feature Tracker — portfolio-v3
+
+- **Objective**: Build Rodrigo Norabuena's clean, original, bilingual (`ES`/`EN`), Light/Dark, Desktop/Mobile portfolio (`portfolio_v3`) using Astro + TypeScript + Tailwind CSS v4 + pnpm, grounded in `template/ashhhh - Portfoloio`, `photos/`, and curated data from `portafolio_v2`.
+- **Target Branch**: `feat/portfolio-v3` (branched from `main`)
+- **Delivery Strategy**: Work-unit commits (~400 lines) with tests & docs in the same commit; zero AI attribution.
+- **Test Runners**: `pnpm check`, `pnpm test`, `pnpm build`, `pnpm scan:privacy`, `pnpm test:e2e`, `pnpm format:check`
+
+## Specs
+
+- **S1**: "quiero diseñar un portafolio web basado en el template que se encuentra en la carpeta de portafolio_v3. quiero usar tailwind css, typescript, ppnm"
+- **S2**: "mi intento anterior fue "C:\Users\DOKU\Documents\GitHub\portafolio_v2". aprende de sus errores. creo que era un sitio web muy recargado de contenido y que no era sencillo de navegar. muy visualmente llamativo pero dificil de navegar. por eso me gusta este template porque se ve limpio el diseño."
+- **S3**: "quiero poder personalizarlo a para que se adapte a mi. inspecciona mi proyecto anterior para que tengas los datos que usaremos ya que seria la misma informacion pero mejorando su presentacion con nuestro nuevo diseño."
+- **S4**: "quiero que elaboremos un plan de implementacion epleando /odd y /hdd . debemos ser creativos, moderno y originales. tambien podemos considerar las /web-design-guidelines . debemos tener una identidad propia y no copiar 1:1 el diseño del template."
+- **S5**: "debe existir desktop mode, mobile mode, light/dark mode, ES/EN para el idioma"
+- **S6**: Photos choice from `/grill-me`: "quiero usar las imagenes que tengo en esta carpeta: "C:\Users\DOKU\DEVELOPER\portfolio_v3\photos". la imagen "C:\Users\DOKU\DEVELOPER\portfolio_v3\photos\IMG-20240926-WA0041.jpg" creo que funciona mejor" -> Hybrid Editorial: `WA0041` cropped inside tunnel arch for Hero (monochrome warm -> subtle color on hover), `WA0045` on About (`4,736 m · Punta Olímpica, Áncash`), v2 `profile.png` for CV & dock avatar.
+- **S7**: Architecture (`/grill-me` A1): 4 clean views + project detail (`Home`, `Proyectos`, `Sobre mí y Stack`, `CV`) in `ES` (default `/`) and `EN` (`/en/`), strict curation (no empty `Papers` section, no 38-card wall, no Q-LAB/AeroQ duplication).
+- **S8**: Aesthetic identity (`/grill-me` A1): "Editorial Cuantitativo (Papel Cálido & Tinta)" — Light `#F7F5F0` / Dark `#0B0D0F` + Terracotta accent (WCAG AA validated via HDD H2) + Bricolage Grotesque, Instrument Serif, JetBrains Mono (`tabular-nums`).
+- **S9**: Navigation (`/grill-me` A1): Minimal Top Bar (`@rodnm`, `ES/EN`, `Light/Dark`) + Adaptive Bottom Nav (Desktop floating pill dock with labels + quick links; Mobile fixed bottom tab bar with `safe-area` and ≥44px targets; zero hamburger).
+- **S10**: Strict privacy (`portafolio_v2` rule): never publish phone number, DNI, student ID, CV references, or third-party private data; enforce `scripts/scan-privacy.mjs` on `dist/`.
+
+## Tasks
+
+| Task | Linked S# | Route | Status | Commit / Proof |
+|---|---|---|---|---|
+| T0 | S1, S4 | inline | in_progress | Git init, `docs/PLAN.md`, `odd/tasks/portfolio-v3.md` |
+| T1 | S1, S4, S5, S6, S8, S9 | inline | pending | Scaffold Astro + Tailwind v4 + HDD H1/H2/H3 proofs |
+| T2 | S2, S3, S5, S7, S10 | inline | pending | Curated data migration, i18n router, privacy gate |
+| T3 | S4, S5, S8, S9 | inline | pending | Editorial shell (`BaseLayout`, `TopBar`, `NavDock`, `ContactBand`, `Footer`) |
+| T4 | S2, S4, S5, S6, S8 | inline | pending | Home page (`Hero`, `HomeIntro`, `SelectedWork`) in ES/EN |
+| T5 | S2, S3, S5, S7 | inline | pending | Projects index (`?cat=` URL sync) + 6 case study pages ES/EN |
+| T6 | S2, S3, S5, S6, S7, S8 | inline | pending | About & Bento Stack + Top 6 Honors + Web/PDF CV ES/EN |
+| T7 | S1, S4, S5, S10 | inline | pending | Playwright + axe-core E2E, visual audit, Web Interface Guidelines |
+
+## Log
+
+- **L1 (2026-12-17)**: User requested clean portfolio in `portfolio_v3` using Tailwind CSS, TypeScript, pnpm, learning from `portafolio_v2` overload & navigation issues, reusing v2 personal data, using ODD + HDD + Web Interface Guidelines, Desktop/Mobile, Light/Dark, ES/EN, and `photos/IMG-20240926-WA0041.jpg` / `WA0045.jpg`.
+- **L2 (2026-12-17)**: `/grill-me` locked: Astro + GitHub Pages (`rodnm.github.io`), 4 curated views, Editorial Cuantitativo (Papel & Tinta + Terracotta), Hybrid photo treatment, Top Bar + Adaptive Dock/Tab Bar, full E2E + axe-core + privacy + Web Interface Guidelines audit. Plan saved to `docs/PLAN.md`.
