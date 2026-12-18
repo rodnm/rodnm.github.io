@@ -11,6 +11,7 @@ metrics:
 stack: [Python, scikit-learn, imbalanced-learn, XGBoost, LightGBM, SHAP]
 cover: ../../../assets/projects/riesgo-crediticio.png
 coverAlt: Curvas ROC en datos de prueba de cuatro modelos; Random Forest alcanza un AUC de 0.7738.
+coverFit: contain
 year: 2026
 order: 2
 context: Proyecto independiente

@@ -13,6 +13,10 @@
     en: Assignment · Intermediate Python, PUCP
   categories: [ia]
   stack: [Python, DistilBERT, Hugging Face, Streamlit]
+  cover: ../assets/archive/clasificador-noticias.webp
+  coverAlt:
+    es: Dashboard del clasificador de noticias peruanas.
+    en: Peruvian news classifier dashboard.
   links:
     - { kind: repo, url: "https://github.com/rodnm/intermediate-python-hw" }
     - { kind: demo, url: "https://del-titular-al-clasificador-rodnm.streamlit.app" }
@@ -31,6 +35,10 @@
     en: Assignment · Intermediate Python, PUCP
   categories: [ia]
   stack: [Python, OCR, ASR, Streamlit]
+  cover: ../assets/archive/voces-documentos.svg
+  coverAlt:
+    es: Ilustración de OCR sobre documentos y ondas de reconocimiento de voz.
+    en: Illustration of document OCR framing and speech recognition waveforms.
   links:
     - { kind: repo, url: "https://github.com/rodnm/intermediate-python-hw" }
     - { kind: demo, url: "https://voces-y-documentos-rodnm.streamlit.app" }
@@ -48,6 +56,10 @@
     en: Group project (4 people)
   categories: [politica, datos]
   stack: [Python, Open-Meteo API, Folium, Streamlit]
+  cover: ../assets/archive/emergencias-lluvias.svg
+  coverAlt:
+    es: Gráfico esquemático comparando lluvias y declaratorias de emergencia por región.
+    en: Schematic chart comparing regional rainfall and emergency decrees.
   links:
     - { kind: repo, url: "https://github.com/rodnm/Python-G2" }
     - { kind: demo, url: "https://emergencies-rainfall-peru-2023.streamlit.app" }
@@ -65,6 +77,10 @@
     en: IBM Qiskit Fall Fest 2026 hackathon · team
   categories: [ia]
   stack: [Qiskit, QAOA, QUBO, FastAPI, React]
+  cover: ../assets/archive/aeroq.webp
+  coverAlt:
+    es: Comparación gráfica entre solución clásica y QAOA en AeroQ Optimizer.
+    en: Comparison chart between classical optimization and QAOA in AeroQ Optimizer.
   links:
     - { kind: repo, url: "https://github.com/rodnm/hackathon-qiskit-fall-fest-2026" }
 - id: openalex
@@ -80,6 +96,10 @@
     en: Independent project
   categories: [datos, bi]
   stack: [Python, Apache Airflow, Docker, Parquet, Streamlit, Plotly]
+  cover: ../assets/archive/openalex.webp
+  coverAlt:
+    es: Vista del dashboard interactivo OpenAlex Research Dashboard.
+    en: OpenAlex Research Dashboard interactive interface.
   links:
     - { kind: repo, url: "https://github.com/rodnm/openalex-research-dashboard" }
     - { kind: demo, url: "https://openalex-research-dashboard.streamlit.app/" }
@@ -97,6 +117,10 @@
     en: Independent project
   categories: [ia]
   stack: [Python, Pydantic AI, RAG, Streamlit]
+  cover: ../assets/archive/portfolio-agent.webp
+  coverAlt:
+    es: Captura de pantalla del Agente RAG del portafolio.
+    en: Screenshot of the Portfolio RAG agent interface.
   links:
     - { kind: repo, url: "https://github.com/rodnm/Portfolio-AI-Agent" }
     - { kind: demo, url: "https://portfolio-agent.streamlit.app" }
@@ -113,6 +137,10 @@
     en: Independent project
   categories: [ia]
   stack: [Python, Gemini, Gradio]
+  cover: ../assets/archive/fullstack-agent.webp
+  coverAlt:
+    es: Interfaz de Full Stack Code Agent en Gradio.
+    en: Gradio interface of Full Stack Code Agent.
   links:
     - { kind: repo, url: "https://github.com/rodnm/FullStackAgent" }
 - id: crypto-monitor
@@ -128,6 +156,10 @@
     en: Independent project
   categories: [datos, bi]
   stack: [Python, Streamlit, Plotly]
+  cover: ../assets/archive/crypto-monitor.svg
+  coverAlt:
+    es: Diagrama de treemap de capitalización y series de tendencia a 7 días.
+    en: Market-cap treemap and 7-day trend lines illustration.
   links:
     - { kind: repo, url: "https://github.com/rodnm/crypto-monitor" }
     - { kind: demo, url: "https://crypto-monitor-dashboard.streamlit.app" }
@@ -144,6 +176,10 @@
     en: Independent project
   categories: [bi]
   stack: [R, Power BI, DAX]
+  cover: ../assets/archive/tierras-raras.webp
+  coverAlt:
+    es: Tablero en Power BI sobre el comercio mundial de tierras raras.
+    en: Power BI dashboard of global rare-earth trade.
   links:
     - { kind: repo, url: "https://github.com/rodnm/project_powebi_rare-earth" }
 - id: bcrp-tipo-cambio
@@ -159,6 +195,10 @@
     en: Independent project
   categories: [datos]
   stack: [R, rvest]
+  cover: ../assets/archive/bcrp-tipo-cambio.webp
+  coverAlt:
+    es: Gráfico de serie histórica del tipo de cambio del BCRP.
+    en: Historical time-series chart of the BCRP exchange rate.
   links:
     - { kind: repo, url: "https://github.com/rodnm/bcrp-tasa-de-cambio" }
 - id: revista-dashboards
@@ -174,5 +214,9 @@
     en: Volunteering · Revista Económica PUCP
   categories: [bi]
   stack: [Power BI]
+  cover: ../assets/archive/revista-dashboards.webp
+  coverAlt:
+    es: Tablero trimestral de desempeño de contenidos en Revista Económica PUCP.
+    en: Quarterly content performance dashboard for Revista Económica PUCP.
   links:
     - { kind: repo, url: "https://github.com/rodnm/economica2024_trim2" }

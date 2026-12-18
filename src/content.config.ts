@@ -87,20 +87,23 @@ const honors = defineCollection({
 
 const archive = defineCollection({
   loader: file("src/data/archive.yaml"),
-  schema: z.object({
-    title: l10n,
-    summary: l10n,
-    metric: z.string().optional(),
-    year: z.number().int(),
-    context: l10n,
-    categories: z
-      .array(z.enum(["econometria", "geoespacial", "riesgo", "datos", "ia", "bi", "politica"]))
-      .min(1),
-    stack: z.array(z.string()).min(1),
-    links: z
-      .array(z.object({ kind: z.enum(["repo", "demo", "report", "video"]), url: z.url() }))
-      .default([]),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: l10n,
+      summary: l10n,
+      metric: z.string().optional(),
+      year: z.number().int(),
+      context: l10n,
+      categories: z
+        .array(z.enum(["econometria", "geoespacial", "riesgo", "datos", "ia", "bi", "politica"]))
+        .min(1),
+      stack: z.array(z.string()).min(1),
+      cover: image(),
+      coverAlt: l10n,
+      links: z
+        .array(z.object({ kind: z.enum(["repo", "demo", "report", "video"]), url: z.url() }))
+        .default([]),
+    }),
 });
 
 const projects = defineCollection({
@@ -116,6 +119,7 @@ const projects = defineCollection({
       stack: z.array(z.string()).min(1),
       cover: image(),
       coverAlt: z.string().min(1),
+      coverFit: z.enum(["cover", "contain"]).default("cover"),
       year: z.number().int(),
       order: z.number().int(),
       context: z.string().min(1),

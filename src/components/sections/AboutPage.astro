@@ -150,10 +150,13 @@ function formatPeriod(start: string, end: string | null, presentLabel: string): 
       <ol class="mt-6 space-y-4">
         {education.map((edu) => (
           <li class="rounded-3xl border border-border bg-surface p-6">
-            <div class="flex items-center justify-between gap-2">
+            <div class="flex items-start justify-between gap-3">
               <span class="font-mono text-xs text-accent">{edu.data.org}</span>
               {edu.data.current && (
-                <span class="rounded-full border border-border bg-canvas px-2.5 py-0.5 font-mono text-[11px] text-ink">
+                <span
+                  data-status-pill
+                  class="shrink-0 whitespace-nowrap rounded-full border border-border bg-canvas px-2.5 py-0.5 font-mono text-[11px] text-ink"
+                >
                   {lang === "es" ? "En curso" : "Active"}
                 </span>
               )}

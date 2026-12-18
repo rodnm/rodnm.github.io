@@ -24,12 +24,14 @@ export interface UiCopy {
     toLight: string;
   };
   hero: {
+    name: string;
     roleTag: string;
+    positioning: string;
     portraitAlt: string;
     marqueeTogglePause: string;
     marqueeTogglePlay: string;
     disciplines: readonly string[];
-    stats: readonly { value: string; label: string }[];
+    affiliations: readonly { org: string; detail: string }[];
   };
   homeIntro: {
     statement: string;
@@ -128,7 +130,10 @@ export const ui: Record<Locale, UiCopy> = {
       toLight: "Claro",
     },
     hero: {
+      name: "Rodrigo Norabuena",
       roleTag: "Economista · Ciencia de Datos",
+      positioning:
+        "Análisis cuantitativo, econometría aplicada y ciencia de datos desde Lima, Perú.",
       portraitAlt: "Rodrigo Norabuena en el Túnel Punta Olímpica",
       marqueeTogglePause: "Pausar cinta de disciplinas",
       marqueeTogglePlay: "Reanudar cinta de disciplinas",
@@ -140,16 +145,15 @@ export const ui: Record<Locale, UiCopy> = {
         "Ingeniería de Datos",
         "IA & Evaluación de LLMs",
       ],
-      stats: [
-        { value: "3 d → 5 min", label: "ciclo ETL en CENTRUM PUCP" },
-        { value: "6", label: "casos de estudio reproducibles" },
-        { value: "PUCP · Q-LAB", label: "Economía & Ciencia de Datos" },
+      affiliations: [
+        { org: "PUCP", detail: "Economía" },
+        { org: "Q-LAB · PUCP", detail: "Diplomatura en Ciencia de Datos" },
       ],
     },
     homeIntro: {
       statement:
-        "Convierto datos complejos en evidencia clara y herramientas que se usan todos los días.",
-      note: "Combino rigor económico, estadística e ingeniería de datos para responder preguntas reales sin ruido ni complejidad innecesaria.",
+        "Me interesa más plantear bien la pregunta y elegir el método adecuado que acumular modelos.",
+      note: "Trabajo en investigación aplicada, evaluación de impacto, política pública, riesgo y analítica — cerrando el ciclo desde el dato crudo hasta una conclusión clara.",
       cta: "Más sobre mí",
     },
     selectedWork: {
@@ -256,7 +260,9 @@ export const ui: Record<Locale, UiCopy> = {
       toLight: "Light",
     },
     hero: {
+      name: "Rodrigo Norabuena",
       roleTag: "Economist · Data Science",
+      positioning: "Quantitative analysis, applied econometrics and data science from Lima, Peru.",
       portraitAlt: "Rodrigo Norabuena at Punta Olímpica Tunnel",
       marqueeTogglePause: "Pause disciplines strip",
       marqueeTogglePlay: "Resume disciplines strip",
@@ -268,15 +274,15 @@ export const ui: Record<Locale, UiCopy> = {
         "Data Engineering",
         "AI & LLM Evaluation",
       ],
-      stats: [
-        { value: "3 d → 5 min", label: "ETL cycle at CENTRUM PUCP" },
-        { value: "6", label: "reproducible case studies" },
-        { value: "PUCP · Q-LAB", label: "Economics & Data Science" },
+      affiliations: [
+        { org: "PUCP", detail: "Economics" },
+        { org: "Q-LAB · PUCP", detail: "Data Science Diploma" },
       ],
     },
     homeIntro: {
-      statement: "I turn complex data into clear evidence and analytical tools people use daily.",
-      note: "Combining economic judgment, statistical rigor and data engineering to answer real questions without unnecessary noise.",
+      statement:
+        "I care more about framing the right question and choosing a sound method than piling up models.",
+      note: "I work across applied research, impact evaluation, public policy, risk and analytics — closing the loop from raw data to a clear conclusion.",
       cta: "More about me",
     },
     selectedWork: {

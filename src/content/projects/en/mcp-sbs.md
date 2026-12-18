@@ -10,6 +10,7 @@ metrics:
 stack: [Python, MCP, Pytest, Excel, LLM evaluation]
 cover: ../../../assets/projects/mcp-sbs.png
 coverAlt: Bar chart of Claude Haiku's correct answers to 10 SBS questions, by information source.
+coverFit: contain
 year: 2026
 order: 4
 context: Independent project

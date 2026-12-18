@@ -78,18 +78,42 @@ test.describe("Full Portfolio E2E, Accessibility & Visual Verification", () => {
     await expect(page).toHaveURL(/\/proyectos\/huella-minera\/$/);
   });
 
-  test("/proyectos/ ?cat= filter updates URL, survives reload, and updates live count", async ({
+  test("/proyectos/ ?cat= filter updates URL, keeps active contrast on hover, and reloads cleanly", async ({
     page,
   }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/proyectos/");
     await expect(page.locator("[data-filter-count]")).toContainText("17 proyectos");
 
-    await page.locator('[data-filter-btn][data-cat="geoespacial"]').click();
+    const geoBtn = page.locator('[data-filter-btn][data-cat="geoespacial"]');
+    await geoBtn.click();
+    await geoBtn.hover();
     await expect(page).toHaveURL(/\?cat=geoespacial/);
     await expect(page.locator("[data-filter-count]")).toContainText("3 proyectos");
+    await expect(geoBtn).toHaveCSS("background-color", "rgb(232, 111, 84)");
+
+    const contrastScan = await new AxeBuilder({ page }).withRules(["color-contrast"]).analyze();
+    expect(contrastScan.violations).toEqual([]);
 
     await page.reload();
     await expect(page.locator("[data-filter-count]")).toContainText("3 proyectos");
+  });
+
+  test("Home shows full name without dashboard KPIs, Footer says Rodrigo Norabuena, and About status pills match", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await expect(page.locator("main")).toContainText("Rodrigo Norabuena");
+    await expect(page.locator("main")).not.toContainText("3 d → 5 min");
+    await expect(page.locator("footer")).toContainText("Rodrigo Norabuena");
+
+    await page.goto("/sobre-mi/");
+    const pills = page.locator("[data-status-pill]");
+    await expect(pills).toHaveCount(2);
+    const box0 = await pills.nth(0).boundingBox();
+    const box1 = await pills.nth(1).boundingBox();
+    expect(box0?.height).toBeLessThanOrEqual(30);
+    expect(Math.abs((box0?.height ?? 0) - (box1?.height ?? 0))).toBeLessThanOrEqual(1);
   });
 
   test("prefers-reduced-motion disables hero marquee animation", async ({ page }) => {
@@ -131,6 +155,9 @@ test.describe("Full Portfolio E2E, Accessibility & Visual Verification", () => {
       await page.emulateMedia({ colorScheme: "dark" });
       await page.goto("/");
       await page.screenshot({ path: `${verifyDir}\\desktop-home-dark.png`, fullPage: false });
+
+      await page.goto("/proyectos/");
+      await page.screenshot({ path: `${verifyDir}\\desktop-projects-dark.png`, fullPage: true });
 
       await page.goto("/sobre-mi/");
       await page.screenshot({ path: `${verifyDir}\\desktop-about-dark.png`, fullPage: true });

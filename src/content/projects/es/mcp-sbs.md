@@ -10,6 +10,7 @@ metrics:
 stack: [Python, MCP, Pytest, Excel, Evaluación de LLMs]
 cover: ../../../assets/projects/mcp-sbs.png
 coverAlt: Gráfico de barras con los aciertos de Claude Haiku en 10 preguntas sobre la SBS, según la fuente de información.
+coverFit: contain
 year: 2026
 order: 4
 context: Proyecto independiente

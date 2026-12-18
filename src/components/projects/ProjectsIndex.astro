@@ -42,7 +42,7 @@ const categoryKeys = Object.keys(t.projects.categories);
         data-filter-btn
         data-cat="all"
         aria-pressed="true"
-        class="inline-flex min-h-11 items-center rounded-full bg-accent px-4 py-2 text-xs font-medium text-accent-ink transition-colors"
+        class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors aria-pressed:border-transparent aria-pressed:bg-accent aria-pressed:text-accent-ink [&:not([aria-pressed='true'])]:hover:bg-surface-subtle"
       >
         {t.projects.allFilter}
       </button>
@@ -52,7 +52,7 @@ const categoryKeys = Object.keys(t.projects.categories);
           data-filter-btn
           data-cat={cat}
           aria-pressed="false"
-          class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-surface-subtle"
+          class="inline-flex min-h-11 items-center rounded-full border border-border bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors aria-pressed:border-transparent aria-pressed:bg-accent aria-pressed:text-accent-ink [&:not([aria-pressed='true'])]:hover:bg-surface-subtle"
         >
           {t.projects.categories[cat]}
         </button>
@@ -93,36 +93,40 @@ const categoryKeys = Object.keys(t.projects.categories);
       {featured.map((project) => {
         const slug = projectSlug(project);
         const cats = project.data.categories.join(",");
+        const isContain = project.data.coverFit === "contain";
         return (
           <article class="group min-w-0" data-filter-item data-categories={cats}>
             <a href={projectPath(lang, slug)} class="block rounded-[26px]">
-              <div class="overflow-hidden rounded-[24px] border border-border bg-surface">
+              <div
+                class:list={[
+                  "overflow-hidden rounded-[24px] border border-border",
+                  isContain ? "bg-white" : "bg-surface",
+                ]}
+              >
                 <Image
                   src={project.data.cover}
                   alt={project.data.coverAlt}
                   widths={[520, 860]}
                   sizes="(max-width: 768px) 92vw, 540px"
                   loading="lazy"
-                  class="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  class:list={[
+                    "aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.03]",
+                    isContain ? "object-contain p-3" : "object-cover",
+                  ]}
                 />
               </div>
 
               <div class="mt-4 space-y-2 px-1">
-                <div class="flex items-baseline justify-between gap-4">
-                  <div class="flex min-w-0 items-center gap-2.5">
-                    <span
-                      aria-hidden="true"
-                      class="inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-border text-xs text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
-                    >
-                      →
-                    </span>
-                    <h3 class="truncate text-lg font-medium text-ink transition-colors group-hover:text-accent sm:text-xl">
-                      {project.data.title}
-                    </h3>
-                  </div>
-                  <span class="shrink-0 font-mono text-xs font-medium text-ink-muted tabular-nums">
-                    {project.data.result.value}
+                <div class="flex items-start gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-border text-xs text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
+                  >
+                    →
                   </span>
+                  <h3 class="line-clamp-2 text-lg font-medium text-ink transition-colors group-hover:text-accent sm:text-xl">
+                    {project.data.title}
+                  </h3>
                 </div>
 
                 <p class="line-clamp-2 text-sm text-ink-muted">{project.data.question}</p>
@@ -161,37 +165,40 @@ const categoryKeys = Object.keys(t.projects.categories);
           <li
             data-filter-item
             data-categories={cats}
-            class="grid gap-3 py-5 md:grid-cols-12 md:items-baseline md:gap-6"
+            class="grid gap-4 py-6 sm:grid-cols-12 sm:items-center sm:gap-6"
           >
-            <div class="flex items-center gap-3 md:col-span-2">
-              <span class="font-mono text-xs text-ink-muted tabular-nums">{item.data.year}</span>
-              {item.data.metric && (
-                <span class="rounded-full bg-surface px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink tabular-nums">
-                  {item.data.metric}
-                </span>
-              )}
+            <div class="overflow-hidden rounded-xl border border-border bg-surface sm:col-span-3">
+              <Image
+                src={item.data.cover}
+                alt={item.data.coverAlt[lang]}
+                widths={[320, 520]}
+                sizes="(max-width: 640px) 92vw, 240px"
+                loading="lazy"
+                class="aspect-[16/10] w-full object-cover"
+              />
             </div>
 
-            <div class="space-y-1 md:col-span-6">
+            <div class="min-w-0 space-y-1.5 sm:col-span-5">
+              <span class="font-mono text-xs text-ink-muted tabular-nums">{item.data.year}</span>
               <h3 class="text-base font-medium text-ink">{item.data.title[lang]}</h3>
               <p class="text-sm text-ink-muted">{item.data.summary[lang]}</p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-3 md:col-span-4 md:justify-end">
-              <div class="flex flex-wrap gap-1.5" translate="no">
+            <div class="flex flex-wrap items-center justify-between gap-3 sm:col-span-4 sm:flex-col sm:items-end">
+              <div class="flex flex-wrap gap-1.5 sm:justify-end" translate="no">
                 {item.data.stack.slice(0, 3).map((tech) => (
                   <span class="rounded-md border border-border px-2 py-0.5 font-mono text-[11px] text-ink-muted">
                     {tech}
                   </span>
                 ))}
               </div>
-              <div class="flex items-center gap-3">
+              <div class="flex flex-wrap items-center gap-4 sm:justify-end">
                 {item.data.links.map((link) => (
                   <a
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-11 items-center font-mono text-xs font-medium text-accent transition-opacity hover:opacity-80"
+                    class="inline-flex min-h-11 items-center font-mono text-xs font-medium text-accent underline-offset-4 hover:underline"
                   >
                     {t.projects.linkLabels[link.kind] ?? link.kind} ↗
                   </a>
@@ -223,12 +230,6 @@ const categoryKeys = Object.keys(t.projects.categories);
       buttons.forEach((btn) => {
         const isCurrent = btn.dataset.cat === activeCat;
         btn.setAttribute("aria-pressed", String(isCurrent));
-        btn.classList.toggle("bg-accent", isCurrent);
-        btn.classList.toggle("text-accent-ink", isCurrent);
-        btn.classList.toggle("border", !isCurrent);
-        btn.classList.toggle("border-border", !isCurrent);
-        btn.classList.toggle("bg-surface", !isCurrent);
-        btn.classList.toggle("text-ink", !isCurrent);
       });
 
       items.forEach((el) => {
