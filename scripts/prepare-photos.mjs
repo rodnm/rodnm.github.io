@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { copyFile, mkdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,7 +7,7 @@ import sharp from "sharp";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const photosDir = join(root, "photos");
 const assetsDir = join(root, "src", "assets");
-const v2Profile = "C:\\Users\\DOKU\\Documents\\GitHub\\portafolio_v2\\src\\assets\\profile.png";
+const v2Profile = process.env.V2_PROFILE_PATH;
 
 await mkdir(assetsDir, { recursive: true });
 
@@ -26,11 +27,11 @@ await sharp(join(photosDir, "IMG-20240926-WA0045.jpg"))
   .webp({ quality: 82 })
   .toFile(aboutOut);
 
-// 3. Formal headshot from v2 for CV & dock avatar.
-const profileOut = join(assetsDir, "profile.png");
-await mkdir(dirname(profileOut), { recursive: true });
-await copyFile(v2Profile, profileOut);
+// 3. Optional formal headshot copy for CV when V2_PROFILE_PATH is provided.
+if (v2Profile && existsSync(v2Profile)) {
+  const profileOut = join(assetsDir, "profile.png");
+  await mkdir(dirname(profileOut), { recursive: true });
+  await copyFile(v2Profile, profileOut);
+}
 
-console.log(
-  "Prepared assets in src/assets/: hero-portrait.webp, about-punta-olimpica.webp, profile.png",
-);
+console.log("Prepared assets in src/assets/: hero-portrait.webp, about-punta-olimpica.webp");

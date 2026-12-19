@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = 4322;
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 4380);
 const base = process.env.BASE_PATH ?? "/";
 
 export default defineConfig({

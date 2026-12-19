@@ -31,6 +31,7 @@
 | T6 | S2, S3, S5, S6, S7, S8 | inline | done | `AboutPage` (Bento Stack + Top 6 Honors + `about-punta-olimpica`), `CvPage` ES/EN + `robots.txt` |
 | T7 | S1, S4, S5, S10 | inline | done | Full suite: `format:check`, `check` (0/0/0), Vitest `16/16`, `build` (21 pages), `scan:privacy`, Playwright+axe `16/16` |
 | T8 | S2, S3, S4, S5, S7, S8 | inline | done | Live review polish: Hero name/narrative coherence, `Rodrigo Norabuena` footer, remove contextless metrics, `coverFit: contain` charts, 11 archive visuals, filter hover contrast fix, underline link hover, identical `En curso` pills; Vitest `16/16`, Playwright+axe `18/18` |
+| T9 | S1, S5, S10 | inline | done | CI/Pages workflows, root `sw.js` kill switch, README, portable paths (no hardcoded local paths) |
 
 ## Log
 
@@ -40,3 +41,4 @@
 - **L4 (2026-12-17)**: `T4`–`T7` complete. Resolved 360px grid overflow (`min-w-0` on project grid cards + `overflow-hidden` on marquee wrapper) and WCAG 2.5.3 `label-content-name-mismatch` on `TopBar` toggles. Verified all 10 ES/EN routes, Desktop (`1440×900`) & Mobile (`360×800`, `390×844`), Light & Dark, URL `?cat=` filtering, `prefers-reduced-motion`, `@axe-core/playwright`, and `scan-privacy`. Risk: none.
 - **L5 (2026-12-18)**: Applied live review feedback (`T8`): added `Rodrigo Norabuena` to Hero & monumental Footer, removed Hero KPI dashboard block & contextless metrics on project/archive cards, tightened Home intro narrative coherence, set `coverFit: contain` on analytical charts (`riesgo-crediticio`, `mcp-sbs`), added 8 real GitHub screenshots + 3 bespoke SVGs to Archive, fixed active filter hover contrast via declarative `aria-pressed` styles, added `hover:underline` on links, and locked single-line `En curso` pills (`shrink-0 whitespace-nowrap`). Re-verified `format:check`, `check` (0/0/0), Vitest `16/16`, `build` (21 pages), `scan:privacy`, Playwright+axe `18/18`. Risk: none.
 - **L6 (2026-12-18)**: Updated ES/EN Hero positioning (`Economista · Ciencia de Datos & Analytics`, end-to-end data solutions), `homeIntro.statement` to user's exact phrasing, and footer tagline.
+- **L7 (2026-12-19)**: Cutover requested — previous `rodnm/rodnm.github.io` renamed to `rodnm/portafolio_v2` (PR #6 moving `BASE_PATH` to `/portafolio_v2/`), and `portfolio_v3` prepared for `rodnm/rodnm.github.io` root (`sw.js` kill switch, CI + deploy workflows, README, portable script/test paths).

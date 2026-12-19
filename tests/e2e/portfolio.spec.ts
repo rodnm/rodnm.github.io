@@ -1,9 +1,9 @@
 import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const verifyDir =
-  "C:\\Users\\DOKU\\.gemini\\antigravity\\brain\\20c06c3a-5ff5-4283-80aa-ecbad6e76683\\scratch\\verify";
+const verifyDir = process.env.VERIFY_SCREENSHOT_DIR;
 
 const allRoutes = [
   "/",
@@ -144,32 +144,38 @@ test.describe("Full Portfolio E2E, Accessibility & Visual Verification", () => {
   });
 
   test("captures verification screenshots for visual inspection", async ({ page }, testInfo) => {
-    mkdirSync(verifyDir, { recursive: true });
+    const outPath = (name: string) => {
+      if (verifyDir) {
+        mkdirSync(verifyDir, { recursive: true });
+        return join(verifyDir, name);
+      }
+      return testInfo.outputPath(name);
+    };
 
     if (testInfo.project.name === "desktop") {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.emulateMedia({ colorScheme: "light" });
       await page.goto("/");
-      await page.screenshot({ path: `${verifyDir}\\desktop-home-light.png`, fullPage: false });
+      await page.screenshot({ path: outPath("desktop-home-light.png"), fullPage: false });
 
       await page.emulateMedia({ colorScheme: "dark" });
       await page.goto("/");
-      await page.screenshot({ path: `${verifyDir}\\desktop-home-dark.png`, fullPage: false });
+      await page.screenshot({ path: outPath("desktop-home-dark.png"), fullPage: false });
 
       await page.goto("/proyectos/");
-      await page.screenshot({ path: `${verifyDir}\\desktop-projects-dark.png`, fullPage: true });
+      await page.screenshot({ path: outPath("desktop-projects-dark.png"), fullPage: true });
 
       await page.goto("/sobre-mi/");
-      await page.screenshot({ path: `${verifyDir}\\desktop-about-dark.png`, fullPage: true });
+      await page.screenshot({ path: outPath("desktop-about-dark.png"), fullPage: true });
     } else {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.emulateMedia({ colorScheme: "light" });
       await page.goto("/");
-      await page.screenshot({ path: `${verifyDir}\\mobile-home-light.png`, fullPage: false });
+      await page.screenshot({ path: outPath("mobile-home-light.png"), fullPage: false });
 
       await page.emulateMedia({ colorScheme: "dark" });
       await page.goto("/proyectos/");
-      await page.screenshot({ path: `${verifyDir}\\mobile-projects-dark.png`, fullPage: false });
+      await page.screenshot({ path: outPath("mobile-projects-dark.png"), fullPage: false });
     }
   });
 });
