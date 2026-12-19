@@ -1,0 +1,59 @@
+---
+import type { Locale } from "../../i18n/locales";
+import { ui } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<footer
+  data-no-print
+  class="overflow-hidden border-t border-dock-surface bg-dock-bg pt-12 pb-28 text-dock-ink md:pt-16 md:pb-32"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="flex items-center justify-between gap-4">
+      <p class="font-serif text-xl italic opacity-90 sm:text-3xl">{t.footer.tagline}</p>
+
+      <button
+        type="button"
+        data-scroll-top
+        aria-label={t.footer.backToTop}
+        class="inline-flex size-14 shrink-0 items-center justify-center rounded-full bg-dock-ink text-dock-bg transition-transform duration-200 hover:scale-105"
+      >
+        <svg
+          class="size-5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M12 19V5m-6 6 6-6 6 6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <p
+      translate="no"
+      class="mt-8 leading-[0.92] font-bold tracking-[-0.035em] select-none"
+      style="font-size: clamp(1.9rem, 8.2vw, 7.2rem);"
+    >
+      Rodrigo Norabuena
+    </p>
+  </div>
+</footer>
+
+<script is:inline>
+  (() => {
+    const btn = document.querySelector("[data-scroll-top]");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  })();
+</script>

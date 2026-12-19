@@ -1,0 +1,45 @@
+- id: gci-world-2026
+  kind: program
+  title:
+    es: GCI World 2026 · Global Consumer Intelligence
+    en: GCI World 2026 · Global Consumer Intelligence
+  org: Matsuo-Iwasawa Laboratory · The University of Tokyo
+  period:
+    es: sep – dic 2026 · dictado en inglés
+    en: Sep – Dec 2026 · taught in English
+  note:
+    es: Programa internacional en ciencia de datos e inteligencia del consumidor aplicada.
+    en: International program in applied data science and consumer intelligence.
+  start: 2026-09
+  end: 2026-12
+  current: true
+- id: qlab-diplomatura
+  kind: diploma
+  title:
+    es: "Diplomatura: Ciencia de Datos para las Ciencias Sociales y la Gestión Pública"
+    en: "Diploma: Data Science for the Social Sciences and Public Management"
+  org: Q-LAB · PUCP
+  period:
+    es: 2026 – 2027 · 240 horas
+    en: 2026 – 2027 · 240 hours
+  note:
+    es: En curso. Métodos computacionales, inferencia causal y gestión basada en evidencia.
+    en: In progress. Computational methods, causal inference and evidence-based management.
+  start: 2026-01
+  end: 2027-12
+  current: true
+- id: pucp-bachiller
+  kind: degree
+  title:
+    es: Bachiller en Ciencias Sociales con mención en Economía
+    en: B.A. in Social Sciences, major in Economics
+  org: Pontificia Universidad Católica del Perú
+  period:
+    es: Egresado dic 2024 · Grado abr 2025
+    en: Graduated Dec 2024 · Conferred Apr 2025
+  note:
+    es: Formación en teoría económica, econometría aplicada y análisis cuantitativo.
+    en: Training in economic theory, applied econometrics and quantitative analysis.
+  end: 2024-12
+  conferred: 2025-04
+  current: false

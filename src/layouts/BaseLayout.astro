@@ -1,0 +1,136 @@
+---
+import "../styles/global.css";
+import { Font } from "astro:assets";
+import ContactBand from "../components/layout/ContactBand.astro";
+import Footer from "../components/layout/Footer.astro";
+import NavDock from "../components/layout/NavDock.astro";
+import TopBar from "../components/layout/TopBar.astro";
+import { type Locale, otherLocale } from "../i18n/locales";
+import { type RouteKey, switchLocalePath } from "../i18n/routes";
+import { ui } from "../i18n/ui";
+import { palette } from "../lib/tokens";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Locale;
+  activeRoute?: RouteKey;
+  showContact?: boolean;
+}
+
+const { title, description, lang, activeRoute, showContact = true } = Astro.props;
+const t = ui[lang];
+const altLang = otherLocale(lang);
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? "https://rodnm.github.io").href;
+const altUrl = new URL(
+  switchLocalePath(Astro.url.pathname, altLang),
+  Astro.site ?? "https://rodnm.github.io",
+).href;
+const esUrl = lang === "es" ? canonicalUrl : altUrl;
+const enUrl = lang === "en" ? canonicalUrl : altUrl;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === "es" ? "es_PE" : "en_US"} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content={palette.light.canvas} />
+    <script is:inline define:vars={{ lightBg: palette.light.canvas, darkBg: palette.dark.canvas }}>
+      (() => {
+        const metaScheme = document.querySelector('meta[name="color-scheme"]');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        let stored = null;
+        try {
+          stored = localStorage.getItem("color-scheme");
+        } catch {
+          stored = null;
+        }
+        const scheme = stored === "light" || stored === "dark" ? stored : "light dark";
+        if (metaScheme) metaScheme.setAttribute("content", scheme);
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const effectiveDark = scheme === "dark" || (scheme === "light dark" && prefersDark);
+        if (metaTheme) metaTheme.setAttribute("content", effectiveDark ? darkBg : lightBg);
+      })();
+    </script>
+    <Font cssVariable="--font-display" preload />
+    <Font cssVariable="--font-serif" preload />
+    <Font cssVariable="--font-mono" preload />
+  </head>
+  <body class="bg-canvas text-ink antialiased selection:bg-accent selection:text-accent-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-ink"
+    >
+      {t.nav.skip}
+    </a>
+
+    <TopBar lang={lang} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    {showContact && <ContactBand lang={lang} />}
+    <Footer lang={lang} />
+    <NavDock lang={lang} activeRoute={activeRoute} />
+
+    <script is:inline define:vars={{ lightBg: palette.light.canvas, darkBg: palette.dark.canvas }}>
+      (() => {
+        const metaScheme = document.querySelector('meta[name="color-scheme"]');
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+        const syncThemeColor = (scheme) => {
+          const effectiveDark = scheme === "dark" || (scheme === "light dark" && mq.matches);
+          if (metaTheme) metaTheme.setAttribute("content", effectiveDark ? darkBg : lightBg);
+        };
+
+        const applyScheme = (scheme) => {
+          if (metaScheme) metaScheme.setAttribute("content", scheme);
+          syncThemeColor(scheme);
+        };
+
+        document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const current = metaScheme?.getAttribute("content") ?? "light dark";
+            const currentlyDark = current === "dark" || (current === "light dark" && mq.matches);
+            const target = currentlyDark ? "light" : "dark";
+            const matchesSystem = (target === "dark") === mq.matches;
+            try {
+              if (matchesSystem) localStorage.removeItem("color-scheme");
+              else localStorage.setItem("color-scheme", target);
+            } catch {
+              // Storage unavailable
+            }
+            applyScheme(matchesSystem ? "light dark" : target);
+          });
+        });
+
+        window.addEventListener("storage", (e) => {
+          if (e.key !== "color-scheme") return;
+          const v = e.newValue;
+          applyScheme(v === "light" || v === "dark" ? v : "light dark");
+        });
+
+        mq.addEventListener("change", () => {
+          const current = metaScheme?.getAttribute("content") ?? "light dark";
+          syncThemeColor(current);
+        });
+      })();
+    </script>
+  </body>
+</html>

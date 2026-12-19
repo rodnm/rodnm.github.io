@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import type { Locale } from "../../i18n/locales";
+import { projectPath, routePath } from "../../i18n/routes";
+import { ui } from "../../i18n/ui";
+import { getProjects, projectSlug } from "../../lib/projects";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+const featured = (await getProjects(lang)).slice(0, 4);
+---
+
+<section
+  aria-labelledby="selected-work-heading"
+  class="reveal-on-scroll mx-auto max-w-6xl px-4 py-10 sm:px-6 md:py-16"
+>
+  <div class="flex flex-col gap-4 border-t border-border pt-10 md:flex-row md:items-end md:justify-between">
+    <h2
+      id="selected-work-heading"
+      class="text-3xl font-semibold tracking-tight text-ink sm:text-5xl"
+    >
+      {t.selectedWork.title}
+    </h2>
+    <p class="max-w-xs font-mono text-[11px] leading-relaxed tracking-wider text-ink-muted uppercase">
+      {t.selectedWork.subtitle}
+    </p>
+  </div>
+
+  <div class="mt-10 grid gap-8 md:grid-cols-2 md:gap-10">
+    {featured.map((project) => {
+      const slug = projectSlug(project);
+      const isContain = project.data.coverFit === "contain";
+      return (
+        <article class="group min-w-0">
+          <a href={projectPath(lang, slug)} class="block rounded-[28px]">
+            <div
+              class:list={[
+                "overflow-hidden rounded-[26px] border border-border",
+                isContain ? "bg-white" : "bg-surface",
+              ]}
+            >
+              <Image
+                src={project.data.cover}
+                alt={project.data.coverAlt}
+                widths={[520, 860]}
+                sizes="(max-width: 768px) 92vw, 540px"
+                loading="lazy"
+                class:list={[
+                  "aspect-[16/10] w-full transition-transform duration-500 group-hover:scale-[1.03]",
+                  isContain ? "object-contain p-3" : "object-cover",
+                ]}
+              />
+            </div>
+
+            <div class="mt-4 flex items-start gap-2.5 px-1">
+              <span
+                aria-hidden="true"
+                class="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full border border-border text-xs text-ink transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-accent-ink"
+              >
+                →
+              </span>
+              <h3 class="line-clamp-2 text-lg font-medium text-ink transition-colors group-hover:text-accent sm:text-xl">
+                {project.data.title}
+              </h3>
+            </div>
+          </a>
+        </article>
+      );
+    })}
+  </div>
+
+  <div class="mt-14 flex justify-center">
+    <a
+      href={routePath(lang, "projects")}
+      class="inline-flex min-h-11 items-center gap-2.5 rounded-full border border-border bg-surface px-6 py-2.5 text-sm font-medium text-ink transition-colors hover:border-accent hover:bg-surface-subtle"
+    >
+      <span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>
+      <span>{t.selectedWork.exploreAll}</span>
+    </a>
+  </div>
+</section>

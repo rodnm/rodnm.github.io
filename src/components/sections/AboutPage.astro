@@ -1,0 +1,241 @@
+---
+import { Image } from "astro:assets";
+import { getCollection, getEntry } from "astro:content";
+import aboutPhoto from "../../assets/about-punta-olimpica.webp";
+import type { Locale } from "../../i18n/locales";
+import { ui } from "../../i18n/ui";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = ui[lang];
+
+const profileEntry = await getEntry("profile", "main");
+const profile = profileEntry?.data;
+const experience = await getCollection("experience");
+const education = await getCollection("education");
+const skills = (await getCollection("skills")).sort((a, b) => a.data.order - b.data.order);
+const honors = await getCollection("honors");
+
+const bentoSpans: Record<string, string> = {
+  quant: "md:col-span-7",
+  languages: "md:col-span-5",
+  engineering: "md:col-span-5",
+  viz: "md:col-span-7",
+  cloud: "md:col-span-4",
+  ai: "md:col-span-4",
+  lang: "md:col-span-4",
+};
+
+function formatPeriod(start: string, end: string | null, presentLabel: string): string {
+  return `${start.replace("-", ".")} — ${end ? end.replace("-", ".") : presentLabel}`;
+}
+---
+
+<section class="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6 md:pt-12">
+  <header class="max-w-3xl space-y-4">
+    <p class="font-mono text-xs tracking-widest text-accent uppercase">{t.about.eyebrow}</p>
+    <h1
+      class="leading-[1.02] font-semibold tracking-[-0.03em] text-ink"
+      style="font-size: clamp(2.2rem, 5vw, 4rem);"
+    >
+      {t.about.title}
+    </h1>
+  </header>
+
+  <div class="mt-10 grid items-start gap-10 md:grid-cols-12">
+    <div class="space-y-5 md:col-span-7">
+      {profile?.about[lang].map((paragraph) => (
+        <p class="text-base leading-relaxed text-ink-muted">{paragraph}</p>
+      ))}
+
+      <div class="pt-4">
+        <h2 class="font-mono text-xs tracking-widest text-ink-muted uppercase">
+          {t.about.interestsHeading}
+        </h2>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {profile?.interests[lang].map((interest) => (
+            <li class="rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-ink">
+              {interest}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <figure class="overflow-hidden rounded-[28px] border border-border bg-surface md:col-span-5">
+      <Image
+        src={aboutPhoto}
+        alt={t.about.photoAlt}
+        widths={[540, 900]}
+        sizes="(max-width: 768px) 92vw, 440px"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[3/4] w-full object-cover"
+      />
+      <figcaption class="border-t border-border px-4 py-3 font-mono text-xs text-ink-muted">
+        {t.about.photoCaption}
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="mt-16 grid gap-12 border-t border-border pt-12 md:grid-cols-12">
+    <section aria-labelledby="experience-heading" class="md:col-span-7">
+      <h2
+        id="experience-heading"
+        class="font-mono text-xs tracking-widest text-ink-muted uppercase"
+      >
+        {t.about.experienceHeading}
+      </h2>
+
+      <ol class="mt-6 space-y-6">
+        {experience.map((item) => (
+          <li class="rounded-3xl border border-border bg-surface p-6">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-lg font-semibold text-ink">{item.data.role[lang]}</h3>
+              <span class="font-mono text-xs text-ink-muted tabular-nums">
+                {formatPeriod(item.data.start, item.data.end, t.about.presentLabel)}
+              </span>
+            </div>
+            <p class="mt-1 font-mono text-xs text-accent">
+              {item.data.org} · {item.data.location}
+            </p>
+
+            {item.data.metric && (
+              <div class="mt-4 inline-flex items-baseline gap-2 rounded-full border border-border bg-canvas px-3.5 py-1.5">
+                <span class="font-mono text-sm font-semibold text-accent tabular-nums">
+                  {item.data.metric.value[lang]}
+                </span>
+                <span class="text-xs text-ink-muted">{item.data.metric.label[lang]}</span>
+              </div>
+            )}
+
+            {item.data.summary && (
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted">{item.data.summary[lang]}</p>
+            )}
+
+            <ul class="mt-4 space-y-2 text-sm text-ink-muted">
+              {item.data.highlights.map((h) => (
+                <li class="flex gap-2.5">
+                  <span
+                    aria-hidden="true"
+                    class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent"
+                  />
+                  <span>{h[lang]}</span>
+                </li>
+              ))}
+            </ul>
+
+            {item.data.stack.length > 0 && (
+              <ul class="mt-4 flex flex-wrap gap-1.5" translate="no">
+                {item.data.stack.map((tech) => (
+                  <li class="rounded-md border border-border bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section aria-labelledby="education-heading" class="md:col-span-5">
+      <h2 id="education-heading" class="font-mono text-xs tracking-widest text-ink-muted uppercase">
+        {t.about.educationHeading}
+      </h2>
+
+      <ol class="mt-6 space-y-4">
+        {education.map((edu) => (
+          <li class="rounded-3xl border border-border bg-surface p-6">
+            <div class="flex items-start justify-between gap-3">
+              <span class="font-mono text-xs text-accent">{edu.data.org}</span>
+              {edu.data.current && (
+                <span
+                  data-status-pill
+                  class="shrink-0 whitespace-nowrap rounded-full border border-border bg-canvas px-2.5 py-0.5 font-mono text-[11px] text-ink"
+                >
+                  {lang === "es" ? "En curso" : "Active"}
+                </span>
+              )}
+            </div>
+            <h3 class="mt-2 text-base font-semibold text-ink">{edu.data.title[lang]}</h3>
+            <p class="mt-1 font-mono text-xs text-ink-muted tabular-nums">
+              {edu.data.period[lang]}
+            </p>
+            <p class="mt-2 text-sm text-ink-muted">{edu.data.note[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <section
+    aria-labelledby="skills-heading"
+    class="reveal-on-scroll mt-16 border-t border-border pt-12"
+  >
+    <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <h2 id="skills-heading" class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t.about.skillsHeading}
+      </h2>
+      <p class="text-sm text-ink-muted">{t.about.skillsLead}</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-12">
+      {skills.map((group) => {
+        const span = bentoSpans[group.id] ?? "md:col-span-6";
+        const items = lang === "en" && group.data.items_en ? group.data.items_en : group.data.items;
+        return (
+          <article class:list={["rounded-[24px] border border-border bg-surface p-6", span]}>
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="text-lg font-semibold text-ink">{group.data.label[lang]}</h3>
+              <span class="font-mono text-xs text-ink-muted tabular-nums">{items.length}</span>
+            </div>
+            <ul
+              class="mt-4 flex flex-wrap gap-2"
+              translate={group.id === "lang" ? undefined : "no"}
+            >
+              {items.map((item) => (
+                <li class="rounded-full border border-border bg-surface-subtle px-3 py-1.5 text-xs font-medium text-ink">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section
+    aria-labelledby="honors-heading"
+    class="reveal-on-scroll mt-16 border-t border-border pt-12"
+  >
+    <div class="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <h2 id="honors-heading" class="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t.about.honorsHeading}
+      </h2>
+      <p class="text-sm text-ink-muted">{t.about.honorsLead}</p>
+    </div>
+
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {honors.map((honor) => (
+        <article class="flex flex-col justify-between rounded-3xl border border-border bg-surface p-6">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full border border-border bg-canvas px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                {honor.data.badge[lang]}
+              </span>
+              <span class="font-mono text-xs text-ink-muted tabular-nums">{honor.data.year}</span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold text-ink">{honor.data.title[lang]}</h3>
+            <p class="mt-1 font-mono text-xs text-ink-muted">{honor.data.issuer}</p>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-ink-muted">{honor.data.summary[lang]}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</section>

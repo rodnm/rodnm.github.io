@@ -22,16 +22,23 @@
 
 | Task | Linked S# | Route | Status | Commit / Proof |
 |---|---|---|---|---|
-| T0 | S1, S4 | inline | in_progress | Git init, `docs/PLAN.md`, `odd/tasks/portfolio-v3.md` |
-| T1 | S1, S4, S5, S6, S8, S9 | inline | pending | Scaffold Astro + Tailwind v4 + HDD H1/H2/H3 proofs |
-| T2 | S2, S3, S5, S7, S10 | inline | pending | Curated data migration, i18n router, privacy gate |
-| T3 | S4, S5, S8, S9 | inline | pending | Editorial shell (`BaseLayout`, `TopBar`, `NavDock`, `ContactBand`, `Footer`) |
-| T4 | S2, S4, S5, S6, S8 | inline | pending | Home page (`Hero`, `HomeIntro`, `SelectedWork`) in ES/EN |
-| T5 | S2, S3, S5, S7 | inline | pending | Projects index (`?cat=` URL sync) + 6 case study pages ES/EN |
-| T6 | S2, S3, S5, S6, S7, S8 | inline | pending | About & Bento Stack + Top 6 Honors + Web/PDF CV ES/EN |
-| T7 | S1, S4, S5, S10 | inline | pending | Playwright + axe-core E2E, visual audit, Web Interface Guidelines |
+| T0 | S1, S4 | inline | done | `2d7856f` · Git init, `docs/PLAN.md`, `odd/tasks/portfolio-v3.md` |
+| T1 | S1, S4, S5, S6, S8, S9 | inline | done | Astro + Tailwind v4 + H2 pivot (`#B03A20`/`#E86F54`) + H1/H3 Playwright 4/4 + Vitest 8/8 |
+| T2 | S2, S3, S5, S7, S10 | inline | done | Migrated ES/EN data, 6 projects + 11 archive, top 6 honors, i18n, Vitest 13/13, privacy clean |
+| T3 | S4, S5, S8, S9 | inline | done | `BaseLayout`, `TopBar`, adaptive `NavDock`, magnetic `ContactBand`, `Footer` |
+| T4 | S2, S4, S5, S6, S8 | inline | done | Hybrid `Hero`, `HomeIntro`, 2×2 `SelectedWork` in ES & EN (`/`, `/en/`) |
+| T5 | S2, S3, S5, S7 | inline | done | URL-filtered `/proyectos/` & `/en/projects/` + 6×2 case study routes + `404` + unit tests |
+| T6 | S2, S3, S5, S6, S7, S8 | inline | done | `AboutPage` (Bento Stack + Top 6 Honors + `about-punta-olimpica`), `CvPage` ES/EN + `robots.txt` |
+| T7 | S1, S4, S5, S10 | inline | done | Full suite: `format:check`, `check` (0/0/0), Vitest `16/16`, `build` (21 pages), `scan:privacy`, Playwright+axe `16/16` |
+| T8 | S2, S3, S4, S5, S7, S8 | inline | done | Live review polish: Hero name/narrative coherence, `Rodrigo Norabuena` footer, remove contextless metrics, `coverFit: contain` charts, 11 archive visuals, filter hover contrast fix, underline link hover, identical `En curso` pills; Vitest `16/16`, Playwright+axe `18/18` |
+| T9 | S1, S5, S10 | inline | done | CI/Pages workflows, root `sw.js` kill switch, README, portable paths (no hardcoded local paths) |
 
 ## Log
 
 - **L1 (2026-12-17)**: User requested clean portfolio in `portfolio_v3` using Tailwind CSS, TypeScript, pnpm, learning from `portafolio_v2` overload & navigation issues, reusing v2 personal data, using ODD + HDD + Web Interface Guidelines, Desktop/Mobile, Light/Dark, ES/EN, and `photos/IMG-20240926-WA0041.jpg` / `WA0045.jpg`.
 - **L2 (2026-12-17)**: `/grill-me` locked: Astro + GitHub Pages (`rodnm.github.io`), 4 curated views, Editorial Cuantitativo (Papel & Tinta + Terracotta), Hybrid photo treatment, Top Bar + Adaptive Dock/Tab Bar, full E2E + axe-core + privacy + Web Interface Guidelines audit. Plan saved to `docs/PLAN.md`.
+- **L3 (2026-12-17)**: HDD H2 falsified initial light accent `#C84B31` (4.28:1 on `#F7F5F0` < 4.5:1); pivoted to `#B03A20` (light, >=5.16:1) and `#E86F54` (dark, >5.0:1). H1 & H3 validated via Playwright (4/4 desktop + mobile, zero FOUC, zero overflow, >=44px touch targets, CLS=0, axe color-contrast clean) and cropped `hero-portrait.webp` (19–52 kB). Pinned TypeScript 5.9.3 for `astro check` compatibility.
+- **L4 (2026-12-17)**: `T4`–`T7` complete. Resolved 360px grid overflow (`min-w-0` on project grid cards + `overflow-hidden` on marquee wrapper) and WCAG 2.5.3 `label-content-name-mismatch` on `TopBar` toggles. Verified all 10 ES/EN routes, Desktop (`1440×900`) & Mobile (`360×800`, `390×844`), Light & Dark, URL `?cat=` filtering, `prefers-reduced-motion`, `@axe-core/playwright`, and `scan-privacy`. Risk: none.
+- **L5 (2026-12-18)**: Applied live review feedback (`T8`): added `Rodrigo Norabuena` to Hero & monumental Footer, removed Hero KPI dashboard block & contextless metrics on project/archive cards, tightened Home intro narrative coherence, set `coverFit: contain` on analytical charts (`riesgo-crediticio`, `mcp-sbs`), added 8 real GitHub screenshots + 3 bespoke SVGs to Archive, fixed active filter hover contrast via declarative `aria-pressed` styles, added `hover:underline` on links, and locked single-line `En curso` pills (`shrink-0 whitespace-nowrap`). Re-verified `format:check`, `check` (0/0/0), Vitest `16/16`, `build` (21 pages), `scan:privacy`, Playwright+axe `18/18`. Risk: none.
+- **L6 (2026-12-18)**: Updated ES/EN Hero positioning (`Economista · Ciencia de Datos & Analytics`, end-to-end data solutions), `homeIntro.statement` to user's exact phrasing, and footer tagline.
+- **L7 (2026-12-19)**: Cutover requested — previous `rodnm/rodnm.github.io` renamed to `rodnm/portafolio_v2` (PR #6 moving `BASE_PATH` to `/portafolio_v2/`), and `portfolio_v3` prepared for `rodnm/rodnm.github.io` root (`sw.js` kill switch, CI + deploy workflows, README, portable script/test paths).

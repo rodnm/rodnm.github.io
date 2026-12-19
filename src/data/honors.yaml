@@ -1,0 +1,78 @@
+- id: oefa-2025
+  kind: datathon
+  badge:
+    es: Finalista
+    en: Finalist
+  title:
+    es: Datatón OEFA Innova 2025
+    en: OEFA Innova 2025 Datathon
+  issuer: OEFA · Ministerio del Ambiente
+  year: "2025"
+  summary:
+    es: Modelo de machine learning en equipo con variables ambientales y epidemiológicas para detección preventiva de brotes de dengue.
+    en: Team machine learning model combining environmental and epidemiological signals for early detection of dengue outbreaks.
+- id: qlab-ws-2026
+  kind: scholarship
+  badge:
+    es: Becado · 18 h
+    en: Scholarship · 18 h
+  title:
+    es: Winter School Q-LAB · III edición
+    en: Q-LAB Winter School · 3rd edition
+  issuer: PUCP · Q-LAB
+  year: "2026"
+  summary:
+    es: Econometría estructural, Debiased Machine Learning y evaluación de rendimiento y sesgos en LLMs.
+    en: Structural econometrics, Debiased Machine Learning and LLM performance and bias evaluation.
+- id: proimpacto
+  kind: certification
+  badge:
+    es: Nota 20/20 · 52 h
+    en: Grade 20/20 · 52 h
+  title:
+    es: Evaluación de impacto de programas y políticas públicas
+    en: Impact evaluation of programs and public policies
+  issuer: Proimpacto
+  year: "2024"
+  summary:
+    es: Experimentos, variables instrumentales, regresión discontinua, diferencias en diferencias, control sintético y ML causal.
+    en: Experiments, instrumental variables, regression discontinuity, DiD, synthetic control and causal ML.
+- id: dsrp-data-eng
+  kind: certification
+  badge:
+    es: 288 horas
+    en: 288 hours
+  title:
+    es: Programa especializado Data Engineer Multicloud
+    en: Data Engineer Multicloud specialized program
+  issuer: Data Science Research Perú
+  year: "2025"
+  summary:
+    es: Apache Spark, Apache Airflow y arquitectura de datos en Google Cloud, Microsoft Azure y AWS.
+    en: Apache Spark, Apache Airflow and data engineering across Google Cloud, Microsoft Azure and AWS.
+- id: dsrp-ai
+  kind: certification
+  badge:
+    es: 141 horas
+    en: 141 hours
+  title:
+    es: Programa especializado AI Engineer
+    en: AI Engineer specialized program
+  issuer: Data Science Research Perú
+  year: "2026"
+  summary:
+    es: Python Data Scientist (20/20), Machine Learning (20/20), Deep Learning (20/20), LLMs y RAG.
+    en: Python Data Scientist (20/20), Machine Learning (20/20), Deep Learning (20/20), LLMs and RAG.
+- id: qlab-ws-2025
+  kind: scholarship
+  badge:
+    es: Becado · 24 h
+    en: Scholarship · 24 h
+  title:
+    es: Winter School Q-LAB · II edición
+    en: Q-LAB Winter School · 2nd edition
+  issuer: PUCP · Q-LAB
+  year: "2025"
+  summary:
+    es: Regresión discontinua, pronóstico de series de tiempo con ML y Transformers para política pública.
+    en: Regression discontinuity, ML time-series forecasting and Transformers for public policy.
